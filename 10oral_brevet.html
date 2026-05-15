@@ -1,0 +1,3100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oral du DNB 2026 — Collège Plan Menu · Coublevie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f1eb;
+  --surface: #ffffff;
+  --surface2: #ede9e0;
+  --border: rgba(60,45,20,0.13);
+  --text: #1e1a14;
+  --muted: #6b6151;
+  --faint: rgba(60,45,20,0.04);
+  /* Couleurs thématiques pour l'oral */
+  --planning: #b5760a;      /* doré — Planning */
+  --planning-soft: rgba(181,118,10,0.10);
+  --planning-border: rgba(181,118,10,0.30);
+  --diapo: #1565a8;         /* bleu — Diaporama */
+  --diapo-soft: rgba(21,101,168,0.09);
+  --diapo-border: rgba(21,101,168,0.28);
+  --exo: #7a30b5;           /* violet — Exercices */
+  --exo-soft: rgba(122,48,181,0.09);
+  --exo-border: rgba(122,48,181,0.28);
+  --jourj: #1e7c45;         /* vert — Jour J */
+  --jourj-soft: rgba(30,124,69,0.09);
+  --jourj-border: rgba(30,124,69,0.28);
+  --warn: #c0390f;
+  --warn-soft: rgba(192,57,15,0.09);
+  --warn-border: rgba(192,57,15,0.28);
+  --nav-h: 68px;
+  --radius: 10px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Atkinson Hyperlegible', Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  min-height: 100vh;
+  padding-bottom: 2rem;
+  overflow-x: hidden;
+}
+
+/* HEADER */
+header {
+  background: var(--surface);
+  border-bottom: 2px solid var(--border);
+  padding: 1.2rem 1rem 1rem;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(60,45,20,0.07);
+}
+header::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--planning), var(--diapo), var(--exo), var(--jourj));
+}
+.header-inner { display: flex; flex-direction: column; gap: 0.6rem; }
+.header-badge {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  padding: 0.2rem 0.7rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  width: fit-content;
+}
+.header-title {
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.85rem;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin-top: 0.4rem;
+  color: var(--text);
+}
+.accent-planning { color: var(--planning); }
+.accent-diapo { color: var(--diapo); }
+.accent-exo { color: var(--exo); }
+.accent-jourj { color: var(--jourj); }
+.header-sub {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.04em;
+}
+.countdown-chip {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  padding: 0.3rem 0.7rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--muted);
+  margin-top: 0.4rem;
+}
+.countdown-chip .chip-num {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--warn);
+}
+
+/* NAV BOTTOM */
+#bottom-nav {
+  position: sticky; top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  background: #1e1a14;
+  border-bottom: 2px solid rgba(255,255,255,0.08);
+  display: flex;
+  z-index: 500;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.35);
+}
+.bnav-btn {
+  flex: 1;
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+  padding: 0.5rem 0.15rem;
+  font-family: 'DM Mono', monospace;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.2s, transform 0.15s;
+  position: relative;
+  min-height: 44px;
+  touch-action: manipulation;
+}
+.bnav-btn::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 36px; height: 3px;
+  border-radius: 4px 4px 0 0;
+  background: #fff;
+  transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1);
+}
+.bnav-btn.active::before { transform: translateX(-50%) scaleX(1); }
+.bnav-btn:active { transform: scale(0.90); }
+.bnav-btn .bnav-icon {
+  font-size: 1.35rem;
+  line-height: 1;
+  transition: transform 0.2s;
+}
+.bnav-btn.active .bnav-icon { transform: scale(1.15); }
+.bnav-btn .bnav-label {
+  font-size: 0.55rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: rgba(255,255,255,0.45);
+  transition: color 0.2s;
+}
+.bnav-btn.active .bnav-label { color: #fff; }
+#bnav-planning.active { color: #fff; }
+#bnav-planning.active::before { background: var(--planning); }
+#bnav-diapo.active { color: #fff; }
+#bnav-diapo.active::before { background: var(--diapo); }
+#bnav-exo.active { color: #fff; }
+#bnav-exo.active::before { background: var(--exo); }
+#bnav-jourj.active { color: #fff; }
+#bnav-jourj.active::before { background: var(--jourj); }
+
+/* MAIN */
+main { padding: 1rem; position: relative; z-index: 1; }
+.tab-section { display: none; animation: fadeIn 0.3s ease; }
+.tab-section.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* HEADINGS */
+.section-heading {
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.55rem;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.15rem;
+  color: var(--text);
+}
+.section-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 1.2rem;
+}
+hr.divider { border: none; border-top: 1.5px solid var(--border); margin: 1.5rem 0; }
+
+/* BOÎTES INFO / ALERTE */
+.info-box {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-left: 4px solid var(--diapo);
+  border-radius: var(--radius);
+  padding: 0.85rem 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.info-box strong { display: block; margin-bottom: 0.3rem; color: var(--diapo); font-family: 'DM Mono', monospace; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.alert-box {
+  background: var(--warn-soft);
+  border: 1.5px solid var(--warn-border);
+  border-left: 4px solid var(--warn);
+  border-radius: var(--radius);
+  padding: 0.85rem 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+.alert-box strong { display: block; color: var(--warn); margin-bottom: 0.25rem; font-family: 'DM Mono', monospace; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.tip-box {
+  background: var(--planning-soft);
+  border: 1.5px solid var(--planning-border);
+  border-radius: 8px;
+  padding: 0.7rem 0.9rem;
+  margin-bottom: 0.85rem;
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+.tip-box strong { display: block; color: var(--planning); font-family: 'DM Mono', monospace; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.3rem; }
+
+/* WEEK BLOCKS (Planning) */
+.week-block {
+  margin-bottom: 1rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: 0 2px 8px rgba(60,45,20,0.06);
+}
+.week-header {
+  padding: 0.9rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  gap: 0.5rem;
+  background: var(--surface);
+}
+.week-header:active { background: var(--surface2); }
+.week-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.15rem;
+  font-weight: 700;
+}
+.week-title { font-family: 'Nunito', sans-serif; font-size: 1.05rem; font-weight: 800; color: var(--text); }
+.week-toggle { font-size: 1rem; opacity: 0.4; transition: transform 0.3s; flex-shrink: 0; }
+.week-block.open .week-toggle { transform: rotate(180deg); }
+.week-body { display: none; padding: 1rem; border-top: 1.5px solid var(--border); background: var(--faint); }
+.week-block.open .week-body { display: block; }
+
+.progress-wrap { margin-bottom: 0.8rem; }
+.progress-label {
+  display: flex; justify-content: space-between;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.3rem;
+}
+.progress-bar {
+  height: 6px;
+  background: var(--surface2);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--planning), var(--jourj));
+  transition: width 0.4s ease;
+}
+
+/* TÂCHES CHECKBOX */
+.task-row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem 0.7rem;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  margin-bottom: 0.4rem;
+  transition: all 0.2s;
+}
+.task-row.done {
+  background: var(--jourj-soft);
+  border-color: var(--jourj-border);
+}
+.task-row.done .task-text {
+  color: var(--muted);
+}
+.task-row input[type="checkbox"] {
+  width: 20px; height: 20px;
+  cursor: pointer;
+  accent-color: var(--jourj);
+  flex-shrink: 0;
+}
+.task-text { font-size: 0.88rem; line-height: 1.45; flex: 1; }
+.task-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.55rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+.task-tag.diapo { background: var(--diapo-soft); color: var(--diapo); }
+.task-tag.exo { background: var(--exo-soft); color: var(--exo); }
+.task-tag.oral { background: var(--planning-soft); color: var(--planning); }
+.task-tag.prep { background: var(--surface2); color: var(--muted); }
+
+/* CARDS génériques */
+.card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 8px rgba(60,45,20,0.06);
+}
+.card-title {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 1.05rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* SUJET CHIPS */
+.sujet-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.sujet-chip {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 0.8rem 0.6rem;
+  text-align: center;
+  cursor: pointer;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.sujet-chip:active { transform: scale(0.97); }
+.sujet-chip .sujet-emoji { font-size: 1.6rem; display: block; margin-bottom: 0.3rem; }
+.sujet-chip .sujet-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.55rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-top: 0.2rem;
+  display: block;
+}
+.sujet-chip.selected {
+  border-width: 2.5px;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(60,45,20,0.12);
+}
+.sujet-chip[data-sujet="avenir"].selected { border-color: var(--planning); background: var(--planning-soft); color: var(--planning); }
+.sujet-chip[data-sujet="sante"].selected { border-color: var(--warn); background: var(--warn-soft); color: var(--warn); }
+.sujet-chip[data-sujet="citoyen"].selected { border-color: var(--jourj); background: var(--jourj-soft); color: var(--jourj); }
+.sujet-chip[data-sujet="artistique"].selected { border-color: var(--exo); background: var(--exo-soft); color: var(--exo); }
+.sujet-chip[data-sujet="epi_memoires"].selected { border-color: var(--diapo); background: var(--diapo-soft); color: var(--diapo); }
+.sujet-chip[data-sujet="epi_citoyen"].selected { border-color: var(--jourj); background: var(--jourj-soft); color: var(--jourj); }
+.sujet-chip[data-sujet="hda"].selected { border-color: var(--exo); background: var(--exo-soft); color: var(--exo); }
+
+/* CONSEILS DIAPO — SECTION DÉROULANTE */
+.diapo-section {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 0.8rem;
+}
+.diapo-section-header {
+  padding: 0.85rem 1rem;
+  background: var(--diapo-soft);
+  border-bottom: 1.5px solid var(--diapo-border);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.diapo-section-header .ds-num {
+  background: var(--diapo);
+  color: white;
+  border-radius: 50%;
+  width: 28px; height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+.diapo-section-header .ds-title {
+  flex: 1;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 0.97rem;
+  color: var(--diapo);
+}
+.diapo-section-header .ds-toggle {
+  color: var(--diapo);
+  font-size: 1rem;
+  transition: transform 0.25s;
+}
+.diapo-section.open .ds-toggle { transform: rotate(180deg); }
+.diapo-section-body { display: none; padding: 1rem; }
+.diapo-section.open .diapo-section-body { display: block; }
+
+.diapo-tip {
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.87rem;
+  line-height: 1.55;
+}
+.diapo-tip:last-child { border-bottom: none; }
+.diapo-tip .tip-bullet {
+  flex-shrink: 0;
+  width: 22px;
+  font-weight: 700;
+  color: var(--diapo);
+}
+
+/* SLIDE EXAMPLE */
+.slide-example {
+  border: 2px dashed var(--diapo-border);
+  border-radius: 10px;
+  padding: 0.9rem;
+  margin: 0.7rem 0;
+  background: var(--diapo-soft);
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+.slide-example .slide-tag {
+  display: inline-block;
+  background: var(--diapo);
+  color: white;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.55rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  margin-bottom: 0.4rem;
+}
+.slide-example h4 {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 1.05rem;
+  margin-bottom: 0.4rem;
+  color: var(--diapo);
+}
+
+/* EXERCICE — SIMULATEUR */
+.simu-step {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-bottom: 0.8rem;
+}
+.simu-step-num {
+  display: inline-block;
+  background: var(--exo);
+  color: white;
+  border-radius: 50%;
+  width: 24px; height: 24px;
+  text-align: center;
+  line-height: 24px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 0.8rem;
+  margin-right: 0.4rem;
+}
+.simu-step-title {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--exo);
+  margin-bottom: 0.5rem;
+}
+
+.btn-primary {
+  background: var(--exo);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.2s;
+  -webkit-tap-highlight-color: transparent;
+  min-height: 48px;
+  touch-action: manipulation;
+}
+.btn-primary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(122,48,181,0.25); }
+.btn-primary:active { transform: scale(0.98); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-secondary {
+  background: var(--surface2);
+  color: var(--muted);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.2s;
+}
+.btn-secondary:hover { background: var(--bg); }
+
+/* CHAT EXAMINATEURS */
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-top: 0.5rem;
+}
+.chat-msg {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  animation: slideIn 0.3s ease;
+}
+@keyframes slideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.chat-avatar {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  border: 2px solid var(--border);
+  background: var(--surface);
+}
+.chat-avatar.gentil { border-color: var(--jourj-border); background: var(--jourj-soft); }
+.chat-avatar.exigeant { border-color: var(--warn-border); background: var(--warn-soft); }
+.chat-avatar.eleve { border-color: var(--diapo-border); background: var(--diapo-soft); }
+.chat-bubble {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 0.7rem 0.9rem;
+  max-width: 85%;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+.chat-msg.gentil .chat-bubble { border-color: var(--jourj-border); border-left: 4px solid var(--jourj); }
+.chat-msg.exigeant .chat-bubble { border-color: var(--warn-border); border-left: 4px solid var(--warn); }
+.chat-msg.eleve { flex-direction: row-reverse; }
+.chat-msg.eleve .chat-bubble { background: var(--diapo-soft); border-color: var(--diapo-border); border-right: 4px solid var(--diapo); border-left: none; }
+.chat-name {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.25rem;
+}
+.chat-msg.gentil .chat-name { color: var(--jourj); }
+.chat-msg.exigeant .chat-name { color: var(--warn); }
+.chat-msg.eleve .chat-name { color: var(--diapo); text-align: right; }
+
+.chat-input-wrap {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+  align-items: flex-end;
+}
+.chat-input {
+  flex: 1;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 0.7rem 0.85rem;
+  font-family: 'Atkinson Hyperlegible', sans-serif;
+  font-size: 0.9rem;
+  resize: none;
+  background: var(--surface);
+  color: var(--text);
+  min-height: 44px;
+  max-height: 120px;
+  line-height: 1.4;
+}
+.chat-input:focus { outline: 2px solid var(--exo); border-color: var(--exo); }
+.chat-send {
+  background: var(--exo);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  width: 44px; height: 44px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.15s;
+}
+.chat-send:active { transform: scale(0.92); }
+.chat-send:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.typing-dots {
+  display: inline-flex;
+  gap: 4px;
+  padding: 0.3rem 0;
+}
+.typing-dots span {
+  width: 7px; height: 7px;
+  background: var(--muted);
+  border-radius: 50%;
+  animation: bounce 1.2s infinite ease-in-out;
+}
+.typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes bounce { 0%, 60%, 100% { transform: translateY(0); opacity: 0.5; } 30% { transform: translateY(-6px); opacity: 1; } }
+
+/* TIMER */
+.timer-display {
+  font-family: 'DM Mono', monospace;
+  font-size: 2.4rem;
+  font-weight: 700;
+  text-align: center;
+  margin: 0.7rem 0;
+  color: var(--exo);
+  letter-spacing: 0.05em;
+}
+.timer-display.warning { color: var(--planning); }
+.timer-display.danger { color: var(--warn); animation: pulse 0.8s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+.timer-controls {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.timer-btn {
+  flex: 1;
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 0.5rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  color: var(--text);
+  -webkit-tap-highlight-color: transparent;
+}
+.timer-btn.go { background: var(--jourj); color: white; border-color: var(--jourj); }
+.timer-btn.stop { background: var(--warn); color: white; border-color: var(--warn); }
+
+/* GRILLE D'AUTO-ÉVAL */
+.eval-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  margin-bottom: 0.4rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.eval-item input[type="checkbox"] {
+  width: 18px; height: 18px;
+  accent-color: var(--jourj);
+  flex-shrink: 0;
+  margin-top: 2px;
+  cursor: pointer;
+}
+.eval-cat-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--jourj);
+  margin: 0.8rem 0 0.4rem;
+}
+
+/* CONSEILS JOUR J */
+.jourj-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-left: 4px solid var(--jourj);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-bottom: 0.8rem;
+}
+.jourj-card h3 {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--jourj);
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.jourj-card ul { list-style: none; padding: 0; }
+.jourj-card .jourj-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.5rem 0.4rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.jourj-card .jourj-check:last-child { border-bottom: none; }
+.jourj-card .jourj-check:hover { background: var(--jourj-soft); }
+.jourj-card .jourj-check input[type="checkbox"] {
+  width: 18px; height: 18px;
+  accent-color: var(--jourj);
+  flex-shrink: 0;
+  margin-top: 2px;
+  cursor: pointer;
+}
+.jourj-card .jourj-check .check-text { flex: 1; }
+.jourj-card .jourj-check.done .check-text {
+  color: var(--muted);
+}
+.jourj-card .jourj-check.done {
+  background: var(--jourj-soft);
+}
+
+
+/* JOURJ TIPS (icônes sans checkbox) */
+.jourj-tips { }
+.jourj-tip-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.5rem 0.4rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+.jourj-tip-row:last-child { border-bottom: none; }
+.jourj-tip-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  width: 24px;
+  text-align: center;
+  margin-top: 1px;
+}
+.jourj-tip-text { flex: 1; }
+
+/* TOAST */
+#save-toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--jourj);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  opacity: 0;
+  transition: all 0.3s;
+  z-index: 1000;
+  pointer-events: none;
+  box-shadow: 0 4px 16px rgba(30,124,69,0.3);
+}
+#save-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* BILAN FINAL */
+.bilan-score {
+  background: var(--exo-soft);
+  border: 2px solid var(--exo-border);
+  border-radius: 12px;
+  padding: 1rem;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+.bilan-score .score-num {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 2.6rem;
+  color: var(--exo);
+  line-height: 1;
+}
+.bilan-score .score-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 0.3rem;
+}
+
+/* FAQ EXAMINATEURS */
+.exam-intro {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-bottom: 0.8rem;
+}
+.exam-card {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  padding: 0.6rem 0.8rem;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+}
+.exam-card.gentil { border-left: 4px solid var(--jourj); }
+.exam-card.exigeant { border-left: 4px solid var(--warn); }
+.exam-card .exam-avatar { font-size: 1.6rem; }
+.exam-card .exam-info { flex: 1; font-size: 0.85rem; }
+.exam-card .exam-name { font-weight: 800; font-family: 'Nunito', sans-serif; }
+.exam-card.gentil .exam-name { color: var(--jourj); }
+.exam-card.exigeant .exam-name { color: var(--warn); }
+.exam-card .exam-role { font-size: 0.75rem; color: var(--muted); }
+
+/* COMPÉTENCES */
+.comp-block {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.9rem 1rem;
+  margin-bottom: 0.7rem;
+}
+.comp-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--exo);
+  margin-bottom: 0.4rem;
+}
+.comp-bar {
+  height: 6px;
+  background: var(--surface2);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 0.3rem;
+}
+.comp-bar-fill {
+  height: 100%;
+  background: var(--exo);
+  border-radius: 3px;
+  transition: width 0.5s;
+}
+
+/* ═══════════════ RESPONSIVE ═══════════════ */
+
+/* ── Mobile petit (< 360px) ── */
+@media (max-width: 359px) {
+  body { font-size: 14px; }
+  main { padding: 0.75rem; }
+  .header-title { font-size: 1.55rem; }
+  .section-heading { font-size: 1.3rem; }
+  .sujet-grid { grid-template-columns: 1fr 1fr; gap: 0.35rem; }
+  .sujet-chip { padding: 0.6rem 0.4rem; font-size: 0.78rem; }
+  .sujet-chip .sujet-emoji { font-size: 1.35rem; }
+  .timer-display { font-size: 2rem; }
+  .bnav-btn .bnav-label { font-size: 0.48rem; }
+  .bnav-btn .bnav-icon { font-size: 1.2rem; }
+  header { padding: 0.9rem 0.75rem 0.8rem; }
+}
+
+/* ── Mobile standard (360–599px) ── */
+@media (min-width: 360px) and (max-width: 599px) {
+  body { font-size: 15px; }
+  main { padding: 0.9rem; }
+  .header-title { font-size: 1.75rem; }
+  .section-heading { font-size: 1.45rem; }
+  .sujet-grid { grid-template-columns: 1fr 1fr; }
+  .chat-bubble { max-width: 88%; }
+  .timer-display { font-size: 2.2rem; }
+}
+
+/* ── Tablette portrait (600–767px) ── */
+@media (min-width: 600px) and (max-width: 767px) {
+  body { font-size: 16px; }
+  main { padding: 1.2rem; max-width: 640px; margin: 0 auto; }
+  .header-inner { flex-direction: row; align-items: center; justify-content: space-between; }
+  .header-title { font-size: 2rem; }
+  .section-heading { font-size: 1.7rem; }
+  .sujet-grid { grid-template-columns: repeat(3, 1fr); }
+  .week-header { padding: 1rem 1.2rem; }
+  .week-body { padding: 1.2rem; }
+  .timer-display { font-size: 2.8rem; }
+  #bottom-nav { height: 72px; }
+  .bnav-btn .bnav-icon { font-size: 1.5rem; }
+  .bnav-btn .bnav-label { font-size: 0.6rem; }
+  .card { padding: 1.2rem; }
+  .chat-bubble { max-width: 80%; font-size: 0.92rem; }
+  .bilan-score .score-num { font-size: 3rem; }
+}
+
+/* ── Tablette paysage / petits laptops (768–1023px) ── */
+@media (min-width: 768px) and (max-width: 1023px) {
+  body { font-size: 17px; }
+  main { padding: 1.5rem; max-width: 760px; margin: 0 auto; }
+  .header-inner { flex-direction: row; align-items: center; justify-content: space-between; gap: 1.5rem; }
+  .header-title { font-size: 2.2rem; }
+  .section-heading { font-size: 1.9rem; }
+  header { padding: 1.4rem 1.5rem 1.2rem; }
+  /* Nav plus grande sur tablette */
+  #bottom-nav { height: 76px; }
+  .bnav-btn .bnav-icon { font-size: 1.6rem; }
+  .bnav-btn .bnav-label { font-size: 0.62rem; }
+  /* Grilles 2 colonnes sur tablette */
+  .sujet-grid { grid-template-columns: repeat(4, 1fr); }
+  /* Semaines côte à côte */
+  .week-header { padding: 1.1rem 1.3rem; }
+  .week-body { padding: 1.3rem; }
+  /* Tâches plus aérées */
+  .task-row { padding: 0.7rem 0.9rem; gap: 0.9rem; }
+  .task-text { font-size: 0.92rem; }
+  /* Timer */
+  .timer-display { font-size: 3.2rem; }
+  .timer-controls { gap: 0.7rem; }
+  /* Cards */
+  .card { padding: 1.3rem; }
+  /* Chat */
+  .chat-bubble { max-width: 75%; font-size: 0.93rem; }
+  .chat-avatar { width: 42px; height: 42px; font-size: 1.3rem; }
+  /* Bilan */
+  .bilan-score .score-num { font-size: 3.4rem; }
+  /* Onglet info diapo et exo — layout 2 colonnes */
+  .diapo-section-body { padding: 1.2rem 1.3rem; }
+}
+
+/* ── Desktop (≥ 1024px) ── */
+@media (min-width: 1024px) {
+  body { font-size: 17px; }
+  /* Centrer et limiter la largeur */
+  header { padding: 1.5rem 2rem 1.3rem; }
+  .header-inner { flex-direction: row; align-items: center; justify-content: space-between; gap: 2rem; max-width: 900px; margin: 0 auto; }
+  .header-title { font-size: 2.4rem; }
+  .section-heading { font-size: 2rem; }
+  main { padding: 2rem; max-width: 900px; margin: 0 auto; }
+  /* Nav */
+  #bottom-nav { height: 72px; }
+  .bnav-btn .bnav-icon { font-size: 1.5rem; }
+  .bnav-btn .bnav-label { font-size: 0.62rem; }
+  /* Grilles */
+  .sujet-grid { grid-template-columns: repeat(4, 1fr); gap: 0.7rem; }
+  .sujet-chip { padding: 1rem 0.7rem; font-size: 0.9rem; }
+  .sujet-chip .sujet-emoji { font-size: 1.8rem; }
+  /* Semaines */
+  .week-header { padding: 1.1rem 1.4rem; }
+  .week-body { padding: 1.4rem; }
+  /* Tâches */
+  .task-row { padding: 0.75rem 1rem; gap: 1rem; }
+  .task-text { font-size: 0.95rem; }
+  /* Timer */
+  .timer-display { font-size: 3.5rem; }
+  .timer-controls { gap: 0.8rem; }
+  /* Cards */
+  .card { padding: 1.4rem; }
+  /* Chat */
+  .chat-bubble { max-width: 70%; font-size: 0.95rem; }
+  .chat-avatar { width: 44px; height: 44px; font-size: 1.35rem; }
+  /* Bilan */
+  .bilan-score .score-num { font-size: 3.8rem; }
+  /* Survol enrichi sur desktop */
+  .task-row:hover { background: var(--surface2); }
+  .week-header:hover { background: var(--faint); }
+  .sujet-chip:hover:not(.selected) { border-color: var(--muted); background: var(--surface2); }
+  .jourj-card:hover { box-shadow: 0 4px 16px rgba(60,45,20,0.10); }
+  /* Diapo body */
+  .diapo-section-body { padding: 1.3rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<div id="save-toast">✓ Progression sauvegardée</div>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+        <div class="header-badge">📍 Collège Plan Menu · Coublevie · 3e</div>
+        <div class="header-badge">👩‍🏫 Jeanne Cador · Enseignante</div>
+      </div>
+      <div class="header-title">
+        Oral du <span class="accent-warn" style="color:var(--warn);">Brevet</span><br>
+        <span style="font-size:1.1rem;color:var(--muted);font-weight:700;">Session 2026</span>
+      </div>
+    </div>
+    <div>
+      <div class="countdown-chip">🎤 Oral dans <span class="chip-num" id="cnt-oral">—</span> jours</div>
+      <div class="countdown-chip" style="margin-top:0.3rem;font-size:0.6rem;">📅 Épreuve le <strong style="color:var(--text);">mercredi 10 juin 2026</strong></div>
+    </div>
+  </div>
+</header>
+
+<nav id="bottom-nav" aria-label="Navigation principale">
+  <button class="bnav-btn active" onclick="showTab('planning',this)" id="bnav-planning" aria-label="Onglet Planning">
+    <span class="bnav-icon">📅</span><span class="bnav-label">Planning</span>
+  </button>
+  <button class="bnav-btn" onclick="showTab('diapo',this)" id="bnav-diapo" aria-label="Onglet Diaporama">
+    <span class="bnav-icon">📊</span><span class="bnav-label">Diaporama</span>
+  </button>
+  <button class="bnav-btn" onclick="showTab('exo',this)" id="bnav-exo" aria-label="Onglet Exercices">
+    <span class="bnav-icon">🎤</span><span class="bnav-label">Exercices</span>
+  </button>
+  <button class="bnav-btn" onclick="showTab('jourj',this)" id="bnav-jourj" aria-label="Onglet Jour J">
+    <span class="bnav-icon">🎓</span><span class="bnav-label">Jour-J</span>
+  </button>
+</nav>
+
+<main>
+
+<!-- ═══════════════ TAB PLANNING ═══════════════ -->
+<section class="tab-section active" id="tab-planning">
+  <div class="section-heading">Ton planning de préparation</div>
+  <div class="section-sub">De maintenant au 10 juin · Coche au fur et à mesure</div>
+
+  <div class="info-box">
+    <strong>💾 Sauvegarde locale</strong>
+    Tes coches sont mémorisées <strong>dans ce navigateur, sur cet appareil uniquement.</strong> Utilise toujours le même navigateur sur le même téléphone ou ordinateur.
+  </div>
+
+  <div class="alert-box">
+    <strong>⚠ Format officiel — DNB 2026</strong>
+    <div style="margin-top:0.45rem;font-size:0.88rem;line-height:1.8;">
+      <span style="font-family:'DM Mono',monospace;font-size:0.72rem;font-weight:700;color:var(--warn);">Solo</span> — <b>5 min</b> d'exposé<br>
+      <span style="font-family:'DM Mono',monospace;font-size:0.72rem;font-weight:700;color:var(--warn);">En équipe</span> — <b>10 min</b> d'exposé <span style="color:var(--muted);">(à 2 ou 3)</span><br>
+      <span style="font-family:'DM Mono',monospace;font-size:0.72rem;font-weight:700;color:var(--warn);">Entretien</span> — <b>10 min</b> <span style="color:var(--muted);">(15 min en équipe) — jury de 2 enseignants min.</span>
+    </div>
+    <div style="margin-top:0.55rem;padding-top:0.5rem;border-top:1px solid var(--warn-border);font-size:0.85rem;">
+      <b style="color:var(--warn);">Note sur 20</b> — Maîtrise du sujet <b>/12</b> + Expression orale <b>/8</b>
+    </div>
+  </div>
+
+  <div id="planning-weeks"></div>
+
+  <div style="background:#eef4fb;border:1.5px solid #b6d0ed;border-radius:10px;padding:0.95rem 1.1rem;margin-top:1.5rem;font-family:'Atkinson Hyperlegible',Arial,sans-serif;font-size:0.85rem;line-height:1.7;color:var(--text);display:flex;gap:0.75rem;align-items:flex-start;">
+    <span style="font-size:1.1rem;flex-shrink:0;margin-top:0.05rem;">ℹ</span>
+    <div>
+      Cette application est une <strong>proposition indicative</strong> conçue pour t'aider à préparer l'oral du DNB 2026 au Collège Plan Menu de Coublevie. Elle a été générée avec l'aide de <strong>Claude.ai</strong>, un assistant développé par Anthropic. Elle ne remplace pas les consignes de tes enseignants ni le programme officiel de ton établissement. Les chapitres, les œuvres et les priorités peuvent être adaptés selon ton niveau et les indications de ta classe. La sauvegarde de ta progression est stockée localement dans ce navigateur — aucune donnée n'est transmise à un serveur. En cas de doute sur le contenu de l'épreuve, réfère-toi toujours aux ressources officielles du Ministère de l'Éducation nationale.
+    </div>
+  </div>
+
+</section>
+
+<!-- ═══════════════ TAB DIAPORAMA ═══════════════ -->
+<section class="tab-section" id="tab-diapo">
+  <div class="section-heading">Construis ton diaporama</div>
+  <div class="section-sub">Conseils adaptés au sujet que tu as choisi</div>
+
+  <div class="info-box" style="border-left-color:var(--diapo);background:var(--diapo-soft);">
+    <span style="display:block;margin-bottom:0.3rem;color:var(--diapo);font-family:'DM Mono',monospace;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.08em;font-weight:700;">📊 Pourquoi un diaporama ?</span>
+    Le support numérique <b>est attendu</b> par le jury. Il doit <b>structurer</b> ton oral et illustrer tes propos avec des éléments importants. Tu dois t'en emparer : montrer des passages au tableau, le faire défiler en suivant ton oral.
+  </div>
+
+  <div class="card">
+    <div class="card-title" style="color:var(--diapo);">🎯 Quel est ton sujet ?</div>
+    <p style="font-size:0.85rem;color:var(--muted);margin-bottom:0.8rem;">Choisis le type de sujet que tu présentes pour obtenir des conseils ciblés et un exemple de plan.</p>
+    <div class="sujet-grid">
+      <div class="sujet-chip" data-sujet="avenir" onclick="selectSujet('avenir')">
+        <span class="sujet-emoji">🧭</span>Parcours Avenir<span class="sujet-sub">Stage · Orientation</span>
+      </div>
+      <div class="sujet-chip" data-sujet="sante" onclick="selectSujet('sante')">
+        <span class="sujet-emoji">❤️‍🩹</span>Parcours Santé<span class="sujet-sub">Prévention · SVT</span>
+      </div>
+      <div class="sujet-chip" data-sujet="citoyen" onclick="selectSujet('citoyen')">
+        <span class="sujet-emoji">🗳️</span>Parcours Citoyen<span class="sujet-sub">EMC · Engagement</span>
+      </div>
+      <div class="sujet-chip" data-sujet="artistique" onclick="selectSujet('artistique')">
+        <span class="sujet-emoji">🎨</span>Parcours PEAC<span class="sujet-sub">Artistique-culturel</span>
+      </div>
+      <div class="sujet-chip" data-sujet="epi_memoires" onclick="selectSujet('epi_memoires')">
+        <span class="sujet-emoji">📚</span>EPI<span class="sujet-sub">Mémoires de guerres</span>
+      </div>
+      <div class="sujet-chip" data-sujet="epi_citoyen" onclick="selectSujet('epi_citoyen')">
+        <span class="sujet-emoji">🌍</span>EPI<span class="sujet-sub">Questions pour un citoyen responsable</span>
+      </div>
+      <div class="sujet-chip" data-sujet="hda" onclick="selectSujet('hda')">
+        <span class="sujet-emoji">🖼️</span>Histoire des Arts<span class="sujet-sub">Œuvre étudiée</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="diapo-conseils"></div>
+
+  <!-- Sections universelles : règles de base du diapo -->
+  <hr class="divider">
+  <div class="section-heading" style="font-size:1.2rem;">📋 Les règles d'or du diaporama</div>
+  <div class="section-sub">Valables pour tous les sujets</div>
+
+  <div class="diapo-section">
+    <div class="diapo-section-header" onclick="toggleDiapoSection(this)">
+      <span class="ds-num">1</span>
+      <span class="ds-title">Combien de diapositives ?</span>
+      <span class="ds-toggle">▾</span>
+    </div>
+    <div class="diapo-section-body">
+      <div class="diapo-tip"><span class="tip-bullet">●</span><div>Pour un oral de <strong>5 minutes seul·e</strong> : entre <strong>6 et 10 diapositives</strong> au total. Une diapo = environ 30 secondes à 1 minute.</div></div>
+      <div class="diapo-tip"><span class="tip-bullet">●</span><div>Pour un oral à <strong>2 ou 3 (10 minutes)</strong> : entre <strong>10 et 15 diapositives</strong>.</div></div>
+      <div class="diapo-tip"><span class="tip-bullet">●</span><div><strong>Trop de diapos</strong> = tu vas trop vite, le jury ne suit plus. <strong>Pas assez</strong> = ton support n'aide pas ton oral.</div></div>
+    </div>
+  </div>
+
+  <div class="diapo-section">
+    <div class="diapo-section-header" onclick="toggleDiapoSection(this)">
+      <span class="ds-num">2</span>
+      <span class="ds-title">Structure obligatoire</span>
+      <span class="ds-toggle">▾</span>
+    </div>
+    <div class="diapo-section-body">
+      <div class="diapo-tip"><span class="tip-bullet">①</span><div><strong>Diapo 1 — Page de titre</strong> : Nom et prénom · Classe · Type de sujet (Parcours Avenir / EPI...) · Titre du sujet · Année</div></div>
+      <div class="diapo-tip"><span class="tip-bullet">②</span><div><strong>Diapo 2 — Sommaire ou problématique</strong> : Annonce le plan et la <strong>problématique</strong> (= la question à laquelle tu vas répondre). La problématique est attendue à l'oral mais peut aussi figurer ici.</div></div>
+      <div class="diapo-tip"><span class="tip-bullet">③</span><div><strong>Diapos du milieu — Le développement</strong> : 2 ou 3 parties clairement séparées. Chaque partie commence par une diapo "titre de partie".</div></div>
+      <div class="diapo-tip"><span class="tip-bullet">④</span><div><strong>Avant-dernière diapo — Conclusion / Bilan</strong> : Réponds à ta problématique, dis ce que tu as appris, ouvre une perspective.</div></div>
+      <div class="diapo-tip"><span class="tip-bullet">⑤</span><div><strong>Dernière diapo — Merci / Sources</strong> : "Merci de votre attention", cite tes sources (livres, sites, intervenants).</div></div>
+    </div>
+  </div>
+
+  <div class="diapo-section">
+    <div class="diapo-section-header" onclick="toggleDiapoSection(this)">
+      <span class="ds-num">3</span>
+      <span class="ds-title">Mise en forme : ce qu'il faut éviter</span>
+      <span class="ds-toggle">▾</span>
+    </div>
+    <div class="diapo-section-body">
+      <div class="diapo-tip"><span class="tip-bullet">❌</span><div><strong>Pas de pavés de texte</strong> : le jury doit t'écouter, pas lire ta diapo. Maximum <strong>5-6 lignes</strong> par diapo.</div></div>
+      <div class="diapo-tip"><span class="tip-bullet">❌</span><div><strong>Pas plus de 3 polices différentes</strong>. Une pour les titres, une pour le texte. Taille minimale : <strong>24pt</strong>.</div></div>
+      <div class="diapo-tip"><span class="tip-bullet">❌</span><div><strong>Pas d'animations qui distraient</strong> (textes qui clignotent, effets sons...).</div></div>
+      <div class="diapo-tip"><span class="tip-bullet">❌</span><div><strong>Fais-toi relire !</strong></div></div>
+      <div class="diapo-tip"><span class="tip-bullet">❌</span><div><strong>Pas de couleurs criardes</strong> : 2 ou 3 couleurs maximum, un fond clair pour la lisibilité.</div></div>
+      <div class="diapo-tip"><span class="tip-bullet">✅</span><div><strong>Numérote tes diapos</strong> : en bas à droite. Pratique en cas de question.</div></div>
+    </div>
+  </div>
+
+  <div class="diapo-section">
+    <div class="diapo-section-header" onclick="toggleDiapoSection(this)">
+      <span class="ds-num">4</span>
+      <span class="ds-title">Texte ou image ? Le bon dosage</span>
+      <span class="ds-toggle">▾</span>
+    </div>
+    <div class="diapo-section-body">
+      <div class="diapo-tip"><span class="tip-bullet">●</span><div><strong>Des images / photos / schémas</strong> dans la majorité des diapos : ils illustrent et rendent ton oral concret.</div></div>
+      <div class="diapo-tip"><span class="tip-bullet">●</span><div><strong>Des mots-clés, pas des phrases complètes</strong>. Tu ne dois pas lire ta diapo, tu dois la commenter.</div></div>
+      <div class="diapo-tip"><span class="tip-bullet">●</span><div><strong>Cite tes sources d'images</strong> : sous chaque photo, en petit (auteur, date, site).</div></div>
+    </div>
+  </div>
+
+  <div class="diapo-section">
+    <div class="diapo-section-header" onclick="toggleDiapoSection(this)">
+      <span class="ds-num">5</span>
+      <span class="ds-title">Format technique : PDF, PowerPoint, Canva ?</span>
+      <span class="ds-toggle">▾</span>
+    </div>
+    <div class="diapo-section-body">
+      <div class="diapo-tip"><span class="tip-bullet">●</span><div><strong>Exporte ton diaporama en PDF</strong> : c'est le format le plus sûr, qui s'ouvre sur tous les ordinateurs sans problème de mise en page.</div></div>
+      <div class="diapo-tip"><span class="tip-bullet">●</span><div><strong>Garde aussi une version PowerPoint / Google Slides / Canva</strong> au cas où tu aurais besoin de modifier à la dernière minute.</div></div>
+      <div class="diapo-tip"><span class="tip-bullet">●</span><div>Apporte ton diaporama sur <strong>clé USB</strong> et envoie-le <strong>par mail</strong>. Tu peux aussi le déposer sur ta <strong>session au collège</strong>.</div></div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ═══════════════ TAB EXERCICES ═══════════════ -->
+<section class="tab-section" id="tab-exo">
+  <div class="section-heading">Entraîne-toi à l'oral</div>
+  <div class="section-sub">Exposé chronométré · Simulation d'entretien avec 2 examinateurs</div>
+
+  <div style="background:var(--diapo-soft);border:1.5px solid var(--diapo-border);border-left:4px solid var(--diapo);border-radius:10px;padding:0.9rem 1rem;margin-bottom:1rem;font-size:0.9rem;line-height:1.6;">
+    <div style="font-family:'DM Mono',monospace;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--diapo);margin-bottom:0.35rem;">🎤 Comment ça marche ?</div>
+    1) Présente ton exposé devant le <strong>chronomètre</strong> (5 min ± 30s).<br>
+    2) <strong>Choisis ton type de sujet</strong>.<br>
+    3) Réponds aux <strong>questions des 2 examinateurs fictifs</strong> qui alternent pendant 10 minutes.<br>
+    Tu peux refaire l'exercice autant de fois que tu veux !
+  </div>
+
+  <!-- ÉTAPE 1 : CHRONOMÈTRE EXPOSÉ -->
+  <div class="simu-step">
+    <div class="simu-step-title"><span class="simu-step-num">1</span>Chronomètre ton exposé</div>
+    <p style="font-size:0.85rem;color:var(--muted);margin-bottom:0.5rem;">L'item "respect du temps" est validé entre <strong>4 min 30s et 5 min 30s</strong> (si tu passes seul·e).</p>
+    <div class="timer-display" id="timer-display">05:00</div>
+    <div style="text-align:center;font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--muted);letter-spacing:0.06em;text-transform:uppercase;">
+      <span id="timer-status">Prêt·e à démarrer</span>
+    </div>
+    <div class="timer-controls">
+      <button class="timer-btn" onclick="setTimerDuration(5)" id="t-5">5 min (seul·e)</button>
+      <button class="timer-btn" onclick="setTimerDuration(10)" id="t-10">10 min (équipe)</button>
+    </div>
+    <div class="timer-controls" style="margin-top:0.4rem;">
+      <button class="timer-btn go" id="timer-go" onclick="toggleTimer()">▶ Démarrer</button>
+      <button class="timer-btn" onclick="resetTimer()">⟲ Reset</button>
+    </div>
+  </div>
+
+  <!-- ÉTAPE 2 : CHOIX DU TYPE DE SUJET -->
+  <div class="simu-step">
+    <div class="simu-step-title"><span class="simu-step-num">2</span>Choisis ton type de sujet</div>
+    <p style="font-size:0.85rem;color:var(--muted);margin-bottom:0.6rem;">Les examinateurs adapteront leurs questions au type de sujet que tu présentes.</p>
+
+    <select id="manual-sujet" style="width:100%;padding:0.75rem;border:1.5px solid var(--border);border-radius:8px;background:var(--surface);font-family:'Atkinson Hyperlegible',sans-serif;font-size:0.95rem;color:var(--text);" onchange="onManualSujetChange()">
+      <option value="">— Choisis un type de sujet —</option>
+      <option value="avenir">🧭 Parcours Avenir</option>
+      <option value="sante">❤️‍🩹 Parcours Santé</option>
+      <option value="citoyen">🗳️ Parcours Citoyen</option>
+      <option value="artistique">🎨 Parcours PEAC (artistique-culturel)</option>
+      <option value="epi_memoires">📚 EPI Mémoires de guerres</option>
+      <option value="epi_citoyen">🌍 EPI Questions pour un citoyen responsable</option>
+      <option value="hda">🖼️ Histoire des Arts</option>
+    </select>
+
+    <!-- Sous-sélecteur d'œuvre HDA (apparaît seulement si HDA est choisi) -->
+    <div id="hda-oeuvre-picker" style="display:none;margin-top:0.7rem;padding-top:0.7rem;border-top:1.5px dashed var(--exo-border);">
+      <div style="font-family:'DM Mono',monospace;font-size:0.62rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--exo);margin-bottom:0.4rem;">🏛 Quelle œuvre présentes-tu ?</div>
+      <select id="hda-oeuvre-select" onchange="onHdaOeuvreChange()" style="width:100%;padding:0.65rem;border:1.5px solid var(--exo-border);border-radius:8px;background:var(--surface);font-family:'Atkinson Hyperlegible',sans-serif;font-size:0.9rem;color:var(--text);">
+        <option value="">— Choisis ton œuvre —</option>
+      </select>
+      <div style="font-size:0.72rem;color:var(--muted);font-family:'DM Mono',monospace;margin-top:0.35rem;letter-spacing:0.03em;">Les examinateurs te poseront des questions précises sur cette œuvre.</div>
+    </div>
+  </div>
+
+  <!-- ÉTAPE 3 : LES EXAMINATEURS -->
+  <div class="simu-step">
+    <div class="simu-step-title"><span class="simu-step-num">3</span>Les examinateurs</div>
+    <p style="font-size:0.85rem;color:var(--muted);margin-bottom:0.6rem;">Tu vas être interrogé·e par deux enseignants. Ils alterneront les questions pendant <strong>10 minutes</strong>.</p>
+
+    <div class="exam-card gentil">
+      <div class="exam-avatar">👩‍🏫</div>
+      <div class="exam-info">
+        <div class="exam-name">Mme Renaud</div>
+        <div class="exam-role">Questions ouvertes</div>
+      </div>
+    </div>
+    <div class="exam-card exigeant">
+      <div class="exam-avatar">👨‍🏫</div>
+      <div class="exam-info">
+        <div class="exam-name">M. Lefèvre</div>
+        <div class="exam-role">Questions plus exigeantes</div>
+      </div>
+    </div>
+
+    <button class="btn-primary" style="margin-top:0.8rem;" id="start-simu-btn" onclick="startSimulation()" disabled>🎤 Démarrer la simulation</button>
+  </div>
+
+  <!-- ZONE DE CHAT -->
+  <div class="simu-step" id="chat-step" style="display:none;">
+    <div class="simu-step-title"><span class="simu-step-num">4</span>Entretien avec le jury</div>
+    <div style="display:flex;justify-content:center;align-items:center;font-size:0.78rem;color:var(--muted);font-family:'DM Mono',monospace;margin-bottom:0.5rem;">
+      <span>⏱ <span id="chat-timer">10:00</span> restantes</span>
+    </div>
+    <div class="chat-container" id="chat-container"></div>
+    <div class="chat-input-wrap">
+      <textarea class="chat-input" id="chat-input" placeholder="Ta réponse..." rows="2"></textarea>
+      <button class="chat-send" id="chat-send" onclick="sendChatMessage()" aria-label="Envoyer">➤</button>
+    </div>
+    <button class="btn-secondary" style="margin-top:0.6rem;" onclick="endSimulation()">⏹ Terminer la simulation</button>
+  </div>
+
+  <!-- BILAN -->
+  <div class="simu-step" id="bilan-step" style="display:none;">
+    <div class="simu-step-title"><span class="simu-step-num">✓</span>Auto-évaluation</div>
+    <p style="font-size:0.85rem;color:var(--muted);margin-bottom:0.6rem;">Coche ce que tu penses avoir réussi pendant ta simulation.</p>
+
+    <div class="eval-cat-title">🎙️ Maîtrise de l'expression orale</div>
+    <label class="eval-item"><input type="checkbox" data-eval="o1">Je me suis exprimé·e de manière claire et audible</label>
+    <label class="eval-item"><input type="checkbox" data-eval="o2">J'avais un débit de parole adapté (ni trop vite ni trop lent)</label>
+    <label class="eval-item"><input type="checkbox" data-eval="o3">Je ne lisais pas mes notes en continu</label>
+    <label class="eval-item"><input type="checkbox" data-eval="o4">J'ai utilisé un langage approprié (pas familier)</label>
+    <label class="eval-item"><input type="checkbox" data-eval="o5">Mes phrases étaient construites et compréhensibles</label>
+
+    <div class="eval-cat-title">🎯 Maîtrise du sujet</div>
+    <label class="eval-item"><input type="checkbox" data-eval="s1">J'ai annoncé un plan clair avec problématique</label>
+    <label class="eval-item"><input type="checkbox" data-eval="s2">J'ai respecté le temps (4 min 30 à 5 min 30)</label>
+    <label class="eval-item"><input type="checkbox" data-eval="s3">J'ai utilisé mon diaporama de manière pertinente</label>
+    <label class="eval-item"><input type="checkbox" data-eval="s4">J'ai illustré mes propos d'exemples concrets</label>
+    <label class="eval-item"><input type="checkbox" data-eval="s5">J'ai donné mon avis personnel sur le sujet</label>
+    <label class="eval-item"><input type="checkbox" data-eval="s6">J'ai répondu de façon claire et argumentée aux questions</label>
+
+    <div class="bilan-score" style="margin-top:1rem;">
+      <div class="score-num"><span id="bilan-num">0</span>/11</div>
+      <div class="score-label">Items réussis</div>
+    </div>
+    <button class="btn-primary" onclick="resetSimulation()">🔄 Nouvelle simulation</button>
+  </div>
+
+</section>
+
+<!-- ═══════════════ TAB JOUR J ═══════════════ -->
+<section class="tab-section" id="tab-jourj">
+  <div class="section-heading">Jour J</div>
+  <div class="section-sub">Mercredi 10 juin 2026 · Tout ce qu'il faut savoir</div>
+
+  <div style="background:var(--diapo-soft);border:1.5px solid var(--diapo-border);border-left:4px solid var(--diapo);border-radius:10px;padding:0.9rem 1rem;margin-bottom:1rem;font-size:0.88rem;line-height:1.6;color:var(--text);">
+    <div style="display:flex;gap:0.6rem;align-items:flex-start;">
+      <span style="font-size:1.15rem;flex-shrink:0;">🎓</span>
+      <div>
+        <div style="font-family:'DM Mono',monospace;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--diapo);margin-bottom:0.5rem;">Rappel du déroulé</div>
+        Une convocation officielle te précisera <strong>ton heure de passage, ton jury et ta salle</strong>.<br><br>
+        <strong>1.</strong> Tu présentes <strong>5 min</strong> d'exposé (seul·e) ou <strong>10 min</strong> (en équipe).<br>
+        <strong>2.</strong> Puis <strong>10 min</strong> d'entretien (15 min en équipe).<br>
+        <strong>3.</strong> Face à un <strong>jury de 2 enseignants</strong> minimum.
+      </div>
+    </div>
+  </div>
+
+  <div class="jourj-card">
+    <h3>🎒 La veille — Ta check-list</h3>
+    <div class="jourj-checks">
+      <label class="jourj-check" data-jourj="v1"><input type="checkbox"><span class="check-text">Diaporama exporté en <strong>PDF</strong> + version originale (PowerPoint / Canva...)</span></label>
+      <label class="jourj-check" data-jourj="v2"><input type="checkbox"><span class="check-text"><strong>Clé USB</strong> avec ton diaporama (et envoi par mail à toi-même en double sécurité)</span></label>
+      <label class="jourj-check" data-jourj="v3"><input type="checkbox"><span class="check-text"><strong>Notes / fiche</strong> autorisée(s)</span></label>
+      <label class="jourj-check" data-jourj="v4"><input type="checkbox"><span class="check-text">Une <strong>tenue correcte</strong> préparée (pas de short / jogging — c'est une épreuve officielle)</span></label>
+      <label class="jourj-check" data-jourj="v5"><input type="checkbox"><span class="check-text"><strong>Convocation</strong></span></label>
+      <label class="jourj-check" data-jourj="v5b"><input type="checkbox"><span class="check-text"><strong>Carte d'identité</strong></span></label>
+    </div>
+  </div>
+
+  <div class="jourj-card">
+    <h3>⏰ Le jour J — Le matin</h3>
+    <div class="jourj-tips">
+      <div class="jourj-tip-row"><span class="jourj-tip-icon">🍳</span><span class="jourj-tip-text">Mange un <strong>vrai petit-déjeuner</strong> : ton cerveau aura besoin d'énergie</span></div>
+      <div class="jourj-tip-row"><span class="jourj-tip-icon">🕐</span><span class="jourj-tip-text">Arrive au collège <strong>20 minutes avant</strong> ton heure de passage</span></div>
+      <div class="jourj-tip-row"><span class="jourj-tip-icon">📍</span><span class="jourj-tip-text">Présente-toi à la <strong>salle</strong> indiquée sur ta convocation</span></div>
+      <div class="jourj-tip-row"><span class="jourj-tip-icon">💾</span><span class="jourj-tip-text">Vérifie une <strong>dernière fois</strong> que tu as bien ton diaporama (clé + mail)</span></div>
+      <div class="jourj-tip-row"><span class="jourj-tip-icon">🧘</span><span class="jourj-tip-text"><strong>Respire</strong> : inspire profondément 4 secondes, expire 6 secondes (× 5)</span></div>
+    </div>
+  </div>
+
+  <div class="jourj-card">
+    <h3>🚪 À l'entrée dans la salle</h3>
+    <div class="jourj-tips">
+      <div class="jourj-tip-row"><span class="jourj-tip-icon">👋</span><span class="jourj-tip-text">Dis "<strong>Bonjour Madame, bonjour Monsieur</strong>" en regardant le jury</span></div>
+      <div class="jourj-tip-row"><span class="jourj-tip-icon">🔌</span><span class="jourj-tip-text">Branche calmement ta clé USB ou ouvre ton mail pour récupérer le PDF</span></div>
+      <div class="jourj-tip-row"><span class="jourj-tip-icon">🖥️</span><span class="jourj-tip-text">Vérifie que le diaporama s'affiche correctement avant de commencer</span></div>
+      <div class="jourj-tip-row"><span class="jourj-tip-icon">🎯</span><span class="jourj-tip-text">Quand tu es prêt·e, regarde le jury et <strong>annonce</strong> : "Je vais vous présenter..."</span></div>
+    </div>
+  </div>
+
+  <div class="jourj-card">
+    <h3>💪 Pendant l'exposé (5 min)</h3>
+    <div class="jourj-tips">
+      <div class="jourj-tip-row"><span class="jourj-tip-icon">🗣️</span><span class="jourj-tip-text"><strong>Articule</strong> et parle assez fort pour être entendu·e</span></div>
+      <div class="jourj-tip-row"><span class="jourj-tip-icon">👁️</span><span class="jourj-tip-text"><strong>Regarde le jury</strong> : alterne entre les deux examinateurs</span></div>
+      <div class="jourj-tip-row"><span class="jourj-tip-icon">📝</span><span class="jourj-tip-text"><strong>Ne lis pas</strong> tes notes : utilise-les comme appui ponctuel seulement</span></div>
+      <div class="jourj-tip-row"><span class="jourj-tip-icon">📋</span><span class="jourj-tip-text">Suis bien ton <strong>plan</strong> annoncé : intro → parties → conclusion</span></div>
+      <div class="jourj-tip-row"><span class="jourj-tip-icon">😌</span><span class="jourj-tip-text">Si tu te trompes, ne paniques pas : reprends calmement, le jury comprendra</span></div>
+      <div class="jourj-tip-row"><span class="jourj-tip-icon">⏱️</span><span class="jourj-tip-text">Tu peux avoir un <strong>chronomètre</strong> (montre non connectée, tablette)</span></div>
+    </div>
+  </div>
+
+  <div class="jourj-card">
+    <h3>🎤 Pendant l'entretien (10 min)</h3>
+    <div class="jourj-tips">
+      <div class="jourj-tip-row"><span class="jourj-tip-icon">👂</span><span class="jourj-tip-text"><strong>Écoute la question en entier</strong> avant de répondre (ne coupe pas la parole)</span></div>
+      <div class="jourj-tip-row"><span class="jourj-tip-icon">🙋</span><span class="jourj-tip-text">Si tu n'as pas compris, demande <strong>poliment</strong> : "Pouvez-vous reformuler ?"</span></div>
+      <div class="jourj-tip-row"><span class="jourj-tip-icon">💬</span><span class="jourj-tip-text">Fais des <strong>phrases complètes</strong>, pas juste "oui" ou "non"</span></div>
+      <div class="jourj-tip-row"><span class="jourj-tip-icon">🤔</span><span class="jourj-tip-text">Tu as le droit de dire "<strong>Je ne sais pas, mais je pense que...</strong>" — c'est mieux que rien</span></div>
+      <div class="jourj-tip-row"><span class="jourj-tip-icon">💡</span><span class="jourj-tip-text">Donne ton <strong>avis personnel</strong> sur ton sujet : c'est valorisé !</span></div>
+      <div class="jourj-tip-row"><span class="jourj-tip-icon">✅</span><span class="jourj-tip-text">Si tu fais une erreur, reconnais-la : "Je me suis trompé·e, en fait c'est..."</span></div>
+      <div class="jourj-tip-row"><span class="jourj-tip-icon">🧊</span><span class="jourj-tip-text">Reste <strong>poli·e et calme</strong> même face à une question difficile</span></div>
+    </div>
+  </div>
+
+
+  <div class="jourj-card">
+    <h3>🚀 À la fin</h3>
+    <div class="jourj-tips">
+      <div class="jourj-tip-row"><span class="jourj-tip-icon">🙏</span><span class="jourj-tip-text">Termine ton oral par : "<strong>Merci pour votre attention</strong>"</span></div>
+      <div class="jourj-tip-row"><span class="jourj-tip-icon">🎒</span><span class="jourj-tip-text">Ramasse tes affaires <strong>calmement</strong>, débranche ta clé</span></div>
+      <div class="jourj-tip-row"><span class="jourj-tip-icon">👏</span><span class="jourj-tip-text">Salue : "<strong>Au revoir Madame, au revoir Monsieur</strong>"</span></div>
+      <div class="jourj-tip-row"><span class="jourj-tip-icon">🚪</span><span class="jourj-tip-text">Sors sans claquer la porte</span></div>
+      <div class="jourj-tip-row"><span class="jourj-tip-icon">⏳</span><span class="jourj-tip-text">Tu n'auras pas ta note tout de suite : pas la peine de demander 😉</span></div>
+      <div class="jourj-tip-row"><span class="jourj-tip-icon">🎉</span><span class="jourj-tip-text"><strong>Tu peux être fier·e de toi : c'est fait !</strong> 🎉</span></div>
+    </div>
+  </div>
+
+
+</section>
+
+</main>
+
+<script>
+// ════════════════════════════════════════════════════════════
+// DATA — Conseils par type de sujet (selon documents officiels)
+// ════════════════════════════════════════════════════════════
+
+const SUJET_DATA = {
+  avenir: {
+    nom: "Parcours Avenir",
+    emoji: "🧭",
+    color: "var(--planning)",
+    description: "Tu présentes ce qui t'a aidé à construire ton orientation, ton avenir, ta découverte du monde professionnel.",
+    appui: ["Vie de classe", "Stage en entreprise", "Mini-stages au lycée", "Journées portes ouvertes", "Table ronde d'orientation", "CIO", "Intervenants extérieurs", "Visites d'entreprises", "Recherches sur onisep.fr"],
+    plan: [
+      "Diapo 1 — Page de présentation : ton nom, prénom, classe + nom du parcours avenir choisi.",
+      "Diapo 2 — Problématique : ex. \"En quoi mes expériences de 3e m'ont-elles permis de construire mon orientation ?\"",
+      "Diapo 3 — Sommaire : les différentes parties numérotées de ton exposé.",
+      "Diapo 4 — Présentation : pourquoi tu as choisi ce thème d'orientation.",
+      "Diapo 5 — Ton stage : ce qu'il t'a apporté, s'il a confirmé tes choix.",
+      "Diapo 6 — Ta réflexion au collège : TRO, rdv PsyEN, ce que ça t'a apporté.",
+      "Diapo 7 — Ta réflexion hors collège : CIO, portes ouvertes, mini-stages...",
+      "Diapo 8 — Ton avenir scolaire proche : tes choix pour l'an prochain.",
+      "Diapo 9 — Conclusion : finalement, cette année de 3e t'aura permis de... + perspectives lointaines (après le bac, métier...).",
+      "Diapo 10 — Remerciements au jury."
+    ],
+    problematiques: [
+      "Comment mes expériences au collège m'ont-elles aidé·e à construire mon projet d'orientation ?",
+      "En quoi mon stage de 3e a-t-il fait évoluer ma vision du monde du travail ?",
+      "Comment passer d'une idée vague de métier à un projet concret d'orientation ?"
+    ],
+    exemple_diapo: {
+      titre: "Mon stage chez le vétérinaire",
+      contenu: "📸 Photo de la clinique<br>📝 3 mots-clés : <strong>observer · aider · communiquer</strong><br>📅 Du 12 au 16 mai 2025"
+    },
+    a_eviter: [
+      "Réciter ton rapport de stage : ce n'est pas le but. Tu dois montrer ce que CE STAGE t'a apporté.",
+      "Dire \"Je veux être vétérinaire parce que j'aime les animaux\" sans plus d'explication.",
+      "Oublier de mentionner les difficultés / ce qui a évolué dans ta réflexion."
+    ]
+  },
+  sante: {
+    nom: "Parcours Santé",
+    emoji: "❤️‍🩹",
+    color: "var(--warn)",
+    description: "Tu présentes un thème de protection de la santé ou de prévention que tu as travaillé.",
+    appui: ["Cours de SVT", "Éducation à la vie affective", "Formation PSC1", "Interventions extérieures (infirmière, gendarmerie...)", "Recherches personnelles"],
+    plan: [
+      "Diapo 1 — Page de présentation : ton nom, prénom, classe + nom du parcours santé choisi.",
+      "Diapo 2 — Problématique : ex. \"En quoi mon parcours santé m'a-t-il préparé·e à prendre soin de moi et des autres ?\"",
+      "Diapo 3 — Sommaire : les différentes parties numérotées de ton exposé.",
+      "Diapo 4 — Présentation : pourquoi tu as choisi ce thème précis (addictions, alimentation, PSC1, sexualité...).",
+      "Diapo 5 — L'importance de ce thème : pourquoi ce sujet te tient à cœur, les enjeux pour toi.",
+      "Diapo 6 — Une action ou personne rencontrée (1) : intervention, cours, session PSC1, infirmière, CSS...",
+      "Diapo 7 — Une action ou personne rencontrée (2) : une autre expérience marquante en lien avec le thème.",
+      "Diapo 8 — Les difficultés rencontrées : ce qui a été difficile pour avancer sur ce thème.",
+      "Diapo 9 — Ce que ce parcours a changé pour toi : nouvelles habitudes, regard différent, engagement.",
+      "Diapo 10 — Conclusion : réponse à ta problématique en insistant sur ton avis personnel.",
+      "Diapo 11 — Remerciements au jury."
+    ],
+    problematiques: [
+      "Pourquoi la prévention des addictions est-elle un enjeu de santé publique pour les adolescents ?",
+      "En quoi le PSC1 m'a-t-il rendu·e capable d'agir face à une situation d'urgence ?",
+      "Comment les écrans influencent-ils la santé physique et mentale des adolescents ?"
+    ],
+    exemple_diapo: {
+      titre: "Le PSC1 : geste qui sauve",
+      contenu: "🖼 Image du PLS (Position Latérale de Sécurité)<br>🎯 4 étapes clés : <strong>protéger · alerter · secourir · réconforter</strong>"
+    },
+    a_eviter: [
+      "Faire un exposé général comme un cours de SVT : il faut un angle personnel.",
+      "Citer des chiffres sans sources.",
+      "Ne pas montrer ce que TU en as retenu personnellement."
+    ]
+  },
+  citoyen: {
+    nom: "Parcours Citoyen",
+    emoji: "🗳️",
+    color: "var(--jourj)",
+    description: "Tu présentes ce qui t'a aidé·e à devenir un citoyen responsable (engagement, valeurs, environnement, politique...).",
+    appui: ["Délégué·e de classe", "CVC (Conseil de Vie Collégienne)", "Cours d'EMC", "Cours d'Histoire-Géo", "Cours de SVT (environnement)", "Engagement extérieur (jeune sapeur-pompier, asso...)", "PSC1", "Clubs du collège (club écolégien)", "Actions menées au collège"],
+    plan: [
+      "Diapo 1 — Page de présentation : ton nom, prénom, classe + nom du parcours citoyen choisi.",
+      "Diapo 2 — Problématique : ex. \"Comment mon année de 3e m'a-t-elle permis de prendre conscience de mes droits, devoirs et responsabilités ?\"",
+      "Diapo 3 — Sommaire : les différentes parties numérotées de ton exposé.",
+      "Diapo 4 — Présentation : pourquoi tu as choisi ce thème (laïcité, discriminations, harcèlement, environnement, médias...).",
+      "Diapo 5 — L'importance de ce thème : pourquoi ce sujet te tient à cœur, les valeurs en jeu.",
+      "Diapo 6 — Une action ou personne rencontrée (1) : délégué·e, club, journée laïcité, ASSR, intervenant...",
+      "Diapo 7 — Une action ou personne rencontrée (2) : une autre expérience marquante en lien avec le thème.",
+      "Diapo 8 — Les difficultés rencontrées : ce qui a été difficile pour avancer sur ce thème.",
+      "Diapo 9 — Ce que ce parcours a changé pour toi : nouvelle façon de voir les choses, engagement futur.",
+      "Diapo 10 — Conclusion : réponse à ta problématique en insistant sur ton avis personnel.",
+      "Diapo 11 — Remerciements au jury."
+    ],
+    problematiques: [
+      "Comment mon mandat de délégué·e m'a-t-il appris à représenter les autres ?",
+      "En quoi l'engagement écologique au collège peut-il avoir un impact réel ?",
+      "Comment lutter contre le harcèlement scolaire à l'échelle du collège ?"
+    ],
+    exemple_diapo: {
+      titre: "Mon mandat de déléguée",
+      contenu: "🗳️ Élue en septembre 2025<br>📋 4 conseils de classe<br>🤝 Médiatrice dans 2 conflits<br>💡 Idée portée : aménager la cour"
+    },
+    a_eviter: [
+      "Parler de citoyenneté en théorie sans donner des actions concrètes que TU as faites.",
+      "Confondre engagement citoyen et activité sportive ou loisirs.",
+      "Oublier de rattacher ton engagement à une valeur républicaine."
+    ]
+  },
+  artistique: {
+    nom: "Parcours PEAC (Artistique et Culturel)",
+    emoji: "🎨",
+    color: "var(--exo)",
+    description: "Tu présentes tes rencontres / activités dans le domaine artistique (musique, peinture, cinéma, danse, architecture, patrimoine...).",
+    appui: ["Cours d'arts plastiques", "Cours d'éducation musicale", "Cours de français (théâtre, poésie)", "Sorties scolaires (musée, concert, opéra...)", "Sorties familiales", "Pratique artistique personnelle (musique, dessin, danse...)"],
+    plan: [
+      "Diapo 1 — Page de présentation : ton nom, prénom, classe + nom du parcours artistique choisi.",
+      "Diapo 2 — Problématique : ex. \"En quoi mon parcours artistique et culturel a-t-il évolué pendant mon année de 3e ?\"",
+      "Diapo 3 — Sommaire : les différentes parties numérotées de ton exposé.",
+      "Diapo 4 — Présentation : pourquoi tu as choisi ce thème, ta pratique artistique personnelle.",
+      "Diapo 5 — Tes activités et pratiques : ce que tu fais (musique, dessin, danse, théâtre...).",
+      "Diapo 6 — Connaissances et rencontres sur le temps scolaire : cours d'arts plastiques, éducation musicale, français, sorties...",
+      "Diapo 7 — Lien avec les cours : comment les cours t'ont permis de construire ou développer tes pratiques.",
+      "Diapo 8 — Sorties familiales et recherches personnelles : visites, concerts, musées, découvertes hors école.",
+      "Diapo 9 — Ce que cette pratique a changé pour toi : compétences, regard sur le monde, évolution personnelle.",
+      "Diapo 10 — Conclusion : réponse à ta problématique en insistant sur ton avis personnel.",
+      "Diapo 11 — Remerciements au jury."
+    ],
+    problematiques: [
+      "En quoi la rencontre avec une œuvre peut-elle changer notre regard sur le monde ?",
+      "Comment ma pratique de la guitare a-t-elle développé ma persévérance ?",
+      "Pourquoi le street art est-il un art à part entière ?"
+    ],
+    exemple_diapo: {
+      titre: "Ma pratique de la guitare — 3 ans d'apprentissage",
+      contenu: "🎸 Instrument choisi : guitare acoustique<br>📅 Depuis la 5e (cours au conservatoire)<br>🎵 Morceau travaillé : <em>Dust in the Wind</em> — Kansas<br>💭 Ce que ça m'a appris : la persévérance et la lecture de partition"
+    },
+    a_eviter: [
+      "Faire un exposé Wikipédia sur un artiste sans aucun ressenti personnel.",
+      "Choisir un sujet trop large (\"la musique\") : focalise-toi sur UNE œuvre ou UN artiste.",
+      "Oublier de décrire ce que TU as vu / ressenti."
+    ]
+  },
+  epi_memoires: {
+    nom: "EPI Mémoires de guerres",
+    emoji: "📚",
+    color: "var(--diapo)",
+    description: "Tu présentes ta démarche (les étapes de ton travail) ainsi que les connaissances et compétences acquises grâce à cet EPI. Ce n'est pas un exposé : le jury évalue comment tu as travaillé, pas seulement ce que tu sais.",
+    appui: ["Production finale de l'EPI (affiche, reportage, diaporama, recueil...)", "Activités en Histoire (recherches monuments aux morts, soldats 1ère GM)", "Activités en Français (poésie de guerre, témoignages, romans)", "Activités en Arts Plastiques et en éducation musicale", "Sorties scolaires (mémorial, cimetière, musée)", "Recherches personnelles (archives familiales...)"],
+    plan: [
+      "Diapo 1 — Page de présentation : ton nom, prénom, classe + nom de l'EPI choisi.",
+      "Diapo 2 — Problématique : ex. \"Comment garder la mémoire des soldats de la 1ère Guerre mondiale aujourd'hui ?\"",
+      "Diapo 3 — Sommaire : les différentes parties numérotées de ton exposé.",
+      "Diapo 4 — Présentation de l'EPI : les matières impliquées (Histoire, Français, Arts Plastiques, Éducation musicale...) et pourquoi tu as choisi ce sujet.",
+      "Diapo 5 — Ce que j'ai appris dans chaque matière : avec qui tu as travaillé, ce que chaque discipline t'a apporté.",
+      "Diapo 6 — Les étapes de mon travail : le temps passé, les recherches (sites, mots-clés...), les ressources utilisées (livres, vidéos, personnes...).",
+      "Diapo 7 — Ce que tu as aimé / tes difficultés : ce qui t'a intéressé, ce qui a été difficile.",
+      "Diapo 8 — Ce que tu retires de ce travail : apports personnels (infos familiales, comprendre ton espace proche, compétences acquises...).",
+      "Diapo 9 — Conclusion : finalement, cette année de 3e t'aura permis de...",
+      "Diapo 10 — Remerciements au jury."
+    ],
+    problematiques: [
+      "Comment garder la mémoire des soldats de la Première Guerre mondiale aujourd'hui ?",
+      "En quoi les témoignages littéraires complètent-ils les manuels d'histoire ?",
+      "Pourquoi est-il essentiel de transmettre la mémoire de la Shoah aux nouvelles générations ?"
+    ],
+    exemple_diapo: {
+      titre: "Le monument aux morts de ma commune",
+      contenu: "📍 Localisation et date d'inauguration<br>🔍 Recherche d'un soldat inscrit : nom, régiment, date de décès<br>📸 Photo personnelle prise lors d'une visite<br>💭 Ce que cette recherche m'a appris sur la guerre au quotidien"
+    },
+    a_eviter: [
+      "Refaire un cours d'Histoire : le jury évalue ta DÉMARCHE et tes COMPÉTENCES, pas tes connaissances brutes.",
+      "Oublier de présenter ta production finale et les étapes de ton travail.",
+      "Ne pas faire le lien entre les matières (Histoire, Français, Arts Plastiques...).",
+      "Ne pas répondre à ta problématique en conclusion."
+    ]
+  },
+  epi_citoyen: {
+    nom: "EPI Questions pour un citoyen responsable",
+    emoji: "🌍",
+    color: "var(--jourj)",
+    description: "Tu présentes ta démarche et tes acquis sur un sujet de citoyenneté responsable abordé en SVT, Physique-Chimie et Technologie (environnement, énergie, alimentation, biodiversité, numérique responsable...).",
+    appui: ["Production finale de l'EPI (maquette, expérience, vidéo, affiche, diaporama...)", "Cours de SVT (corps humain, environnement, génétique, climat...)", "Cours de Physique-Chimie (énergie, matière, transformations...)", "Cours de Technologie (objets techniques, programmation, impact environnemental...)", "Sorties scolaires (centre de tri, station d'épuration, ferme...)", "Recherches personnelles (presse scientifique, documentaires...)"],
+    plan: [
+      "Diapo 1 — Page de présentation : ton nom, prénom, classe + nom de l'EPI choisi.",
+      "Diapo 2 — Problématique : ex. \"En quoi mes démarches m'ont-elles permis de devenir un citoyen responsable ?\"",
+      "Diapo 3 — Sommaire : les différentes parties numérotées de ton exposé.",
+      "Diapo 4 — Présentation de l'EPI : les matières impliquées (SVT, SPC, Techno...) et pourquoi tu as choisi ce sujet.",
+      "Diapo 5 — Ce que j'ai appris dans chaque matière : avec qui tu as travaillé, ce que chaque discipline t'a apporté.",
+      "Diapo 6 — Les étapes de mon travail : le temps passé, les recherches (sites, mots-clés...), les ressources utilisées.",
+      "Diapo 7 — Ce que tu as aimé / tes difficultés : ce qui t'a intéressé, ce qui a été difficile.",
+      "Diapo 8 — Ce que tu retires de ce travail : apports en connaissances scientifiques et en responsabilité citoyenne.",
+      "Diapo 9 — Conclusion : finalement, cette année de 3e t'aura permis de...",
+      "Diapo 10 — Remerciements au jury."
+    ],
+    problematiques: [
+      "Comment réduire l'empreinte écologique de notre collège grâce aux sciences et à la technologie ?",
+      "En quoi le numérique pose-t-il un défi environnemental aux citoyens d'aujourd'hui ?",
+      "Comment l'alimentation durable peut-elle concilier santé et respect de l'environnement ?",
+      "Quel rôle peut jouer un·e collégien·ne dans la transition énergétique ?"
+    ],
+    exemple_diapo: {
+      titre: "Le tri des déchets au collège",
+      contenu: "♻️ 3 catégories : papier / plastique / organique<br>📊 30 kg de déchets / élève / an<br>⚗️ Chimie : combien de temps pour qu'un plastique se dégrade ?<br>🛠 Notre maquette de point de tri"
+    },
+    a_eviter: [
+      "Faire un cours de SVT ou de techno sur le thème : on évalue ta DÉMARCHE de citoyen·ne, pas tes seules connaissances.",
+      "Ne parler que d'une matière : l'EPI lie SVT + SPC + Techno, montre les ponts.",
+      "Donner des solutions vagues (\"il faut faire un effort\") : sois CONCRET·ÈTE sur ce que TU fais ou peux faire.",
+      "Oublier de présenter ta production finale et la démarche pour l'obtenir."
+    ]
+  },
+  hda: {
+    nom: "Histoire des Arts",
+    emoji: "🖼️",
+    color: "var(--exo)",
+    description: "Tu choisis une œuvre dans la liste proposée et tu exposes la démarche de l'artiste, la résonance de l'œuvre, et tu justifies ton choix.",
+    appui: ["Cours d'arts plastiques", "Cours d'histoire (contexte)", "Cours de français (analyse)", "Cours d'éducation musicale (si œuvre musicale)", "Visite de musée / exposition", "Recherches personnelles sur l'artiste"],
+    plan: [
+      "Diapo 1 — Page de présentation : ton nom, prénom, classe + nom de l'œuvre choisie.",
+      "Diapo 2 — L'œuvre choisie : image ou représentation de l'œuvre.",
+      "Diapo 3 — Problématique : ex. \"En quoi cette œuvre témoigne-t-elle de son époque ?\"",
+      "Diapo 4 — Sommaire : les différentes parties numérotées de ton exposé.",
+      "Diapo 5 — Présentation du contexte : l'époque, le mouvement artistique, les circonstances de création.",
+      "Diapo 6 — L'auteur : qui est-il ? Quel est son rôle dans l'œuvre et dans le thème ?",
+      "Diapo 7 — Présentation de l'œuvre : description détaillée (autant de diapos que de détails à aborder).",
+      "Diapo 8 — Portée de l'œuvre : a-t-elle une importance dans l'Histoire ? Comment a-t-elle été reçue ?",
+      "Diapo 9 — Liens avec d'autres œuvres liées au thème.",
+      "Diapo 10 — Conclusion : réponse à ta problématique en insistant sur ton avis personnel.",
+      "Diapo 11 — Remerciements au jury."
+    ],
+    problematiques: [
+      "Comment 'Personnes' de Boltanski rend-il visible l'absence et la mémoire des disparus ?",
+      "En quoi 'Les Joueurs de Skat' d'Otto Dix dénonce-t-il la guerre par le grotesque ?",
+      "Pourquoi 'L'Affiche Rouge' a-t-elle eu l'effet inverse de celui voulu par les occupants ?",
+      "Comment 'The Problem We All Live With' de Norman Rockwell devient-il un manifeste des droits civiques ?",
+      "En quoi le roman 'Inconnu à cette adresse' de Kressmann Taylor est-il une œuvre d'engagement face au nazisme ?",
+      "Comment l'Ara Pacis Augustae sert-il la propagande politique d'Auguste ?"
+    ],
+    exemple_diapo: {
+      titre: "Les Joueurs de Skat — Otto Dix (1920)",
+      contenu: "🖼 Image de l'œuvre<br>📐 110 × 87 cm · huile et collage sur toile<br>📍 Neue Nationalgalerie, Berlin<br>⚡ Contexte : retour des gueules cassées après 14-18"
+    },
+    a_eviter: [
+      "Lire la fiche Wikipédia : on attend TON regard sur l'œuvre.",
+      "Décrire l'œuvre sans la replacer dans son contexte historique.",
+      "Oublier de dire pourquoi TU as choisi cette œuvre."
+    ]
+  }
+};
+
+// ════════════════════════════════════════════════════════════
+// HDA_OEUVRES — Liste officielle Collège Plan Menu 2025-2026
+// Œuvres au programme d'Histoire des Arts par classe et discipline
+// ════════════════════════════════════════════════════════════
+const HDA_OEUVRES = [
+  {
+    id: "boltanski_personnes",
+    titre: "Personnes",
+    artiste: "Christian Boltanski",
+    date: "2010",
+    type: "Installation contemporaine",
+    discipline: "Arts Plastiques",
+    classes: ["3e1","3e2","3e3","3e4","3e5","3e6","3e7"],
+    contexte: "Installation monumentale créée pour la Monumenta 2010 au Grand Palais à Paris. Boltanski (1944-2021), artiste français, fils d'un médecin juif caché pendant l'Occupation, consacre son œuvre à la mémoire, à l'absence et à la disparition.",
+    description: "Sur le sol du Grand Palais, des milliers de vêtements alignés en rectangles. Au centre, une montagne de vêtements qu'une pince mécanique soulève et laisse retomber. Diffusion de battements de cœurs.",
+    themes: ["Mémoire", "Disparition", "Holocauste", "Anonymat", "Art contemporain"],
+    pistes: [
+      "Pourquoi les vêtements évoquent-ils l'absence ?",
+      "Lien avec la Shoah et les camps d'extermination",
+      "Le rôle du spectateur dans l'œuvre (la pince aléatoire)",
+      "L'art contemporain peut-il transmettre la mémoire ?"
+    ],
+    questions_specifiques: [
+      "Pourquoi Boltanski a-t-il choisi des vêtements et pas des photos pour évoquer les disparus ?",
+      "Que symbolise selon toi la pince mécanique au centre de l'installation ?",
+      "Connais-tu d'autres œuvres de Boltanski ou d'autres artistes qui travaillent sur la mémoire ?",
+      "Comment cette œuvre est-elle reliée à l'histoire personnelle de l'artiste ?"
+    ]
+  },
+  {
+    id: "dix_skat",
+    titre: "Les Joueurs de Skat",
+    artiste: "Otto Dix",
+    date: "1920",
+    type: "Peinture (huile et collage sur toile)",
+    discipline: "Histoire-Géographie-EMC + Français",
+    classes: ["3e1","3e2","3e4"],
+    contexte: "Otto Dix (1891-1969), peintre allemand expressionniste, a combattu pendant la Première Guerre mondiale comme mitrailleur. Marqué par cette expérience, il dénonce l'horreur de la guerre. Œuvre du courant de la 'Nouvelle Objectivité' allemande.",
+    description: "Trois gueules cassées (anciens combattants horriblement défigurés) jouent aux cartes (le skat est un jeu allemand traditionnel) dans un café. Prothèses, mâchoires de fer, yeux de verre... La banalité de la scène contraste avec l'horreur des corps.",
+    themes: ["Première Guerre mondiale", "Gueules cassées", "Critique sociale", "Expressionnisme", "Mémoire de guerre"],
+    pistes: [
+      "La dénonciation de la guerre par le grotesque",
+      "Le contraste entre la scène (cartes, café) et les corps mutilés",
+      "L'oubli des anciens combattants dans l'Allemagne d'après-guerre",
+      "Comparaison avec d'autres œuvres anti-guerre"
+    ],
+    questions_specifiques: [
+      "Pourquoi Otto Dix montre-t-il ces hommes en train de jouer aux cartes, dans une scène ordinaire ?",
+      "Que veut dénoncer l'artiste sur le retour des soldats à la vie civile ?",
+      "Connais-tu d'autres peintres ou écrivains qui ont dénoncé l'horreur de 14-18 ?",
+      "Pourquoi qualifie-t-on Otto Dix de peintre 'expressionniste' ?"
+    ]
+  },
+  {
+    id: "dix_guerre",
+    titre: "La Guerre",
+    artiste: "Otto Dix",
+    date: "1929-1932",
+    type: "Triptyque peint (technique de l'huile et tempera sur bois)",
+    discipline: "Français",
+    classes: ["3e1"],
+    contexte: "Otto Dix, marqué à vie par les tranchées, réalise ce triptyque comme un retable religieux, mais consacré à l'horreur de la guerre. Forme empruntée à la peinture religieuse du Moyen Âge (Grünewald).",
+    description: "Trois panneaux : à gauche les soldats partant au front à l'aube ; au centre une scène de tranchées dévastée (cadavres, gaz, ruines) ; à droite un soldat survivant porte un camarade blessé ; en bas, la prédelle montre des soldats endormis ou morts dans une tranchée.",
+    themes: ["Tranchées", "Première Guerre mondiale", "Pacifisme", "Référence religieuse", "Mémoire"],
+    pistes: [
+      "Pourquoi utiliser la forme du retable religieux pour parler de guerre ?",
+      "Lien avec son expérience personnelle de soldat",
+      "Une œuvre considérée comme 'dégénérée' par les nazis",
+      "Comparaison avec Au-revoir là-haut de Lemaître"
+    ],
+    questions_specifiques: [
+      "Pourquoi Otto Dix a-t-il choisi la forme d'un retable (triptyque religieux) ?",
+      "Quel panneau te paraît le plus fort visuellement ? Pourquoi ?",
+      "Cette œuvre a été cachée pendant la période nazie : pourquoi ?",
+      "En quoi cette œuvre dialogue-t-elle avec le roman 'Au-revoir là-haut' ?"
+    ]
+  },
+  {
+    id: "olere_inaptes",
+    titre: "Les Inaptes au Travail",
+    artiste: "David Olère",
+    date: "1945-1955",
+    type: "Peinture (huile sur toile)",
+    discipline: "Histoire-Géographie-EMC",
+    classes: ["3e2","3e3"],
+    contexte: "David Olère (1902-1985), artiste juif polonais déporté à Auschwitz-Birkenau en 1943. Membre du 'Sonderkommando' (forcé de travailler dans les crématoires), il est l'un des très rares survivants. Après-guerre, il consacre sa vie à témoigner par la peinture.",
+    description: "Une femme âgée porte deux enfants en bas âge et accompagne d'autres déportés vers la chambre à gaz. Les flammes du crématoire en arrière-plan. Olère se représente lui-même au second plan, témoin impuissant.",
+    themes: ["Shoah", "Auschwitz-Birkenau", "Sonderkommando", "Témoignage", "Génocide"],
+    pistes: [
+      "Une œuvre-témoignage : la valeur historique du dessin",
+      "Le rôle du 'Sonderkommando' et le devoir de mémoire",
+      "Comment représenter l'irreprésentable ?",
+      "Lien avec les programmes d'Histoire (génocide juif)"
+    ],
+    questions_specifiques: [
+      "Qui était David Olère et pourquoi son témoignage est-il si précieux ?",
+      "Pourquoi qualifie-t-on cette œuvre de 'témoignage' plutôt que de simple peinture ?",
+      "Que représente la femme âgée avec les deux enfants ?",
+      "Pourquoi est-il important aujourd'hui encore d'étudier cette œuvre en classe ?"
+    ]
+  },
+  {
+    id: "affiche_rouge",
+    titre: "L'Affiche Rouge",
+    artiste: "Anonyme (propagande nazie / collaboration)",
+    date: "Février 1944",
+    type: "Affiche de propagande",
+    discipline: "Histoire-Géographie-EMC",
+    classes: ["3e2","3e3"],
+    contexte: "Affiche placardée par les autorités allemandes et le gouvernement de Vichy en France occupée, après l'arrestation et l'exécution du groupe Manouchian (FTP-MOI), un réseau de résistants étrangers (Arméniens, Juifs, Italiens, Espagnols, Polonais). 23 hommes et 1 femme du groupe sont fusillés au Mont-Valérien.",
+    description: "Sur fond rouge sang, photos des dix membres principaux du groupe, présentés comme des criminels. Slogans antisémites et xénophobes. Le but : décrédibiliser la Résistance en la présentant comme étrangère.",
+    themes: ["Résistance", "Occupation", "Propagande", "Étrangers en France", "Mémoire"],
+    pistes: [
+      "Une affiche qui a eu l'effet inverse : elle a fait des résistants des héros",
+      "Le rôle des étrangers dans la Résistance française",
+      "Le poème 'Strophes pour se souvenir' d'Aragon, mis en musique par Léo Ferré",
+      "Manouchian au Panthéon en 2024 : la mémoire qui continue"
+    ],
+    questions_specifiques: [
+      "Quel était le but de cette affiche pour les Allemands et Vichy ?",
+      "Pourquoi a-t-elle finalement eu un effet inverse à celui voulu ?",
+      "Connais-tu le poème d'Aragon ou la chanson de Léo Ferré qui s'en inspirent ?",
+      "Pourquoi Missak Manouchian a-t-il été panthéonisé en 2024 ?"
+    ]
+  },
+  {
+    id: "repousser_huns",
+    titre: "Repoussez les Huns ! (Destroy this mad brute)",
+    artiste: "Affiche de propagande, Première Guerre mondiale",
+    date: "1917-1918",
+    type: "Affiche de propagande",
+    discipline: "Histoire-Géographie-EMC",
+    classes: ["3e2"],
+    contexte: "Affiche de propagande de la Première Guerre mondiale. Les Alliés (France, Royaume-Uni, États-Unis) désignent les Allemands sous le terme péjoratif de 'Huns' (référence aux envahisseurs barbares d'Attila) pour les présenter comme des sauvages.",
+    description: "Un gorille / soldat allemand monstrueux, armé d'une matraque marquée 'kultur', tient une femme dans ses bras. Slogan appelant à s'engager pour défendre la civilisation contre la barbarie.",
+    themes: ["Propagande", "Première Guerre mondiale", "Mobilisation", "Diabolisation de l'ennemi", "Guerre totale"],
+    pistes: [
+      "Les mécanismes de la propagande de guerre",
+      "Diaboliser l'ennemi pour justifier le combat",
+      "Le rôle des affiches dans une 'guerre totale'",
+      "Comparaison avec d'autres propagandes (Seconde GM)"
+    ],
+    questions_specifiques: [
+      "Quels procédés visuels (couleurs, animal, taille) servent à diaboliser l'ennemi ?",
+      "Pourquoi les Alliés appellent-ils les Allemands 'Huns' ?",
+      "Qu'est-ce qu'une 'guerre totale' et en quoi cette affiche en est une preuve ?",
+      "Connais-tu d'autres affiches de propagande de la même époque ?"
+    ]
+  },
+  {
+    id: "taylor_inconnu",
+    titre: "Inconnu à cette adresse",
+    artiste: "Kathrine Kressmann Taylor",
+    date: "1938",
+    type: "Roman épistolaire (récit complet à étudier)",
+    discipline: "Histoire-Géographie-EMC",
+    classes: ["3e3","3e5","3e6","3e7"],
+    contexte: "Kathrine Kressmann Taylor (1903-1996), autrice américaine. Le roman est publié en 1938 aux États-Unis, alors que le régime nazi est en place depuis 5 ans. Inspiré de faits réels, il alerte sur la montée du nazisme et l'antisémitisme.",
+    description: "Roman épistolaire bref (une cinquantaine de pages) : échange de lettres entre Max Eisenstein (juif américain) et Martin Schulse (Allemand, son associé et ami), rentré en Allemagne en 1932. On suit le basculement de Martin dans l'idéologie nazie, puis la vengeance terrible de Max à la fin.",
+    themes: ["Nazisme", "Antisémitisme", "Amitié", "Trahison", "Engagement"],
+    pistes: [
+      "Comment une amitié bascule-t-elle dans la haine ?",
+      "La forme épistolaire : ce qu'elle permet de montrer",
+      "L'engagement de la littérature contre la barbarie",
+      "Une œuvre publiée AVANT la Shoah, qui prévient"
+    ],
+    questions_specifiques: [
+      "Comment l'amitié entre Max et Martin évolue-t-elle au fil des lettres ?",
+      "Quel est l'intérêt de la forme épistolaire pour ce sujet ?",
+      "Pourquoi peut-on dire que ce roman est une œuvre d'engagement ?",
+      "La fin du roman te paraît-elle justifiée ? Pourquoi ?"
+    ]
+  },
+  {
+    id: "capa_debarquement",
+    titre: "Le Débarquement de Normandie (photographies)",
+    artiste: "Robert Capa",
+    date: "6 juin 1944",
+    type: "Photographies de guerre",
+    discipline: "Histoire-Géographie-EMC",
+    classes: ["3e5","3e6","3e7"],
+    contexte: "Robert Capa (1913-1954), photographe hongrois naturalisé américain, fondateur de l'agence Magnum. Le 6 juin 1944, il débarque avec les troupes américaines à Omaha Beach et prend les seules photos du débarquement lui-même. La majorité (108 sur 110) seront détruites par une erreur de développement au laboratoire de Life.",
+    description: "Les 11 photos rescapées (les 'Magnificent Eleven') montrent les soldats américains pataugeant dans l'eau, sous le feu allemand. Images floues, granuleuses (par le mouvement et par l'accident de développement), qui ont profondément marqué la représentation du jour J.",
+    themes: ["Seconde Guerre mondiale", "Débarquement", "Photographie de guerre", "Témoignage", "Mémoire"],
+    pistes: [
+      "Le photoreportage de guerre : risques, éthique, témoignage",
+      "Pourquoi le flou paradoxalement renforce le réalisme",
+      "L'influence de ces photos sur le cinéma (Il faut sauver le soldat Ryan)",
+      "Le rôle des images dans la mémoire collective"
+    ],
+    questions_specifiques: [
+      "Que voit-on précisément sur ces photographies ? Quelle ambiance s'en dégage ?",
+      "Pourquoi ces photos sont-elles devenues des icônes ?",
+      "Connais-tu un film qui s'est inspiré de ces images ?",
+      "Quel est selon toi le rôle d'un·e photoreporter de guerre aujourd'hui ?"
+    ]
+  },
+  {
+    id: "lemaitre_aurevoir",
+    titre: "Au-revoir là-haut",
+    artiste: "Pierre Lemaître",
+    date: "2013",
+    type: "Roman (Prix Goncourt 2013)",
+    discipline: "Français",
+    classes: ["3e1"],
+    contexte: "Pierre Lemaître, écrivain français contemporain, signe avec ce roman le premier volet d'une trilogie sur l'entre-deux-guerres. Prix Goncourt 2013, adapté au cinéma en 2017.",
+    description: "L'histoire de deux soldats français survivants de 14-18 : Édouard Péricourt (gueule cassée) et Albert Maillard. Désillusionnés par l'ingratitude de la France après la guerre, ils montent une vaste escroquerie aux monuments aux morts.",
+    themes: ["Première Guerre mondiale", "Gueules cassées", "Après-guerre", "Mémoire", "Société"],
+    pistes: [
+      "La désillusion des anciens combattants face à la France de 1919",
+      "Le rôle des monuments aux morts dans la mémoire nationale",
+      "Comparaison avec les peintures d'Otto Dix",
+      "Comment la fiction peut-elle nous faire comprendre l'Histoire ?"
+    ],
+    questions_specifiques: [
+      "Quel personnage du roman t'a le plus marqué·e ? Pourquoi ?",
+      "Comment le roman montre-t-il la désillusion des soldats survivants ?",
+      "Quel parallèle peux-tu faire avec les peintures d'Otto Dix ?",
+      "Pourquoi le titre 'Au-revoir là-haut' est-il particulièrement fort ?"
+    ]
+  },
+  {
+    id: "rockwell_triple",
+    titre: "Triple Autoportrait",
+    artiste: "Norman Rockwell",
+    date: "1960",
+    type: "Peinture (huile sur toile)",
+    discipline: "Français",
+    classes: ["3e2"],
+    contexte: "Norman Rockwell (1894-1978), peintre et illustrateur américain célèbre pour ses couvertures du Saturday Evening Post. Cette œuvre sert d'auto-couverture pour son autobiographie, publiée la même année.",
+    description: "Rockwell se peint de dos, en train de peindre son propre portrait sur une toile, tout en se regardant dans un miroir. Le portrait sur la toile est plus jeune et plus flatteur que le reflet dans le miroir. Sur l'œuvre figurent aussi des reproductions d'autoportraits célèbres (Dürer, Rembrandt, Van Gogh, Picasso).",
+    themes: ["Autoportrait", "Représentation de soi", "Réalité et illusion", "Histoire de l'art", "Mise en abyme"],
+    pistes: [
+      "Une mise en abyme : trois niveaux de l'artiste à la fois",
+      "Le décalage entre le 'soi vu' et le 'soi rêvé'",
+      "Une œuvre qui dialogue avec toute l'histoire de l'autoportrait",
+      "L'humour et l'auto-dérision de Rockwell"
+    ],
+    questions_specifiques: [
+      "Pourquoi parle-t-on de 'mise en abyme' dans cette œuvre ?",
+      "Quelle différence vois-tu entre le Rockwell du miroir et celui de la toile ?",
+      "À quoi servent les reproductions d'autoportraits accrochées à droite ?",
+      "Quel message Rockwell veut-il faire passer sur la représentation de soi ?"
+    ]
+  },
+  {
+    id: "rockwell_problem",
+    titre: "The Problem We All Live With",
+    artiste: "Norman Rockwell",
+    date: "1964",
+    type: "Peinture (huile sur toile)",
+    discipline: "Anglais",
+    classes: ["3e2","3e3"],
+    contexte: "Norman Rockwell s'éloigne de ses images optimistes du Saturday Evening Post pour aborder le mouvement des droits civiques. L'œuvre représente Ruby Bridges, première enfant noire scolarisée dans une école blanche de Louisiane (1960), escortée par quatre US Marshals fédéraux.",
+    description: "Une petite fille noire (Ruby Bridges, 6 ans) marche, encadrée par quatre hommes en costume (US Marshals fédéraux, dont on ne voit pas les visages). Sur le mur derrière elle, l'inscription raciste 'nigger' et la trace d'une tomate écrasée.",
+    themes: ["Droits civiques", "Ségrégation", "Racisme", "USA années 1960", "Engagement"],
+    pistes: [
+      "Le rôle de Ruby Bridges dans l'intégration scolaire aux USA",
+      "Pourquoi ne voit-on pas le visage des marshals ?",
+      "L'engagement de Rockwell pour les droits civiques",
+      "Lien avec le mouvement de Martin Luther King"
+    ],
+    questions_specifiques: [
+      "Qui est Ruby Bridges et que symbolise-t-elle ?",
+      "Pourquoi le peintre a-t-il choisi de ne pas montrer le visage des marshals ?",
+      "Comment cette œuvre s'inscrit-elle dans le mouvement des droits civiques ?",
+      "Cette image est-elle encore actuelle aujourd'hui selon toi ?"
+    ]
+  },
+  {
+    id: "eckford_littlerock",
+    titre: "Elizabeth Eckford se rendant à Little Rock Central High School",
+    artiste: "Will Counts (photographe)",
+    date: "4 septembre 1957",
+    type: "Photographie",
+    discipline: "Anglais",
+    classes: ["3e2"],
+    contexte: "Photographie emblématique du mouvement des droits civiques aux États-Unis. Elizabeth Eckford, 15 ans, fait partie des 'Little Rock Nine', neuf élèves noirs autorisés par la justice à intégrer le lycée blanc de Little Rock (Arkansas). Le gouverneur de l'Arkansas tente d'empêcher leur entrée.",
+    description: "Elizabeth, en robe blanche, lunettes de soleil, carnet à la main, marche seule et droite. Derrière elle, des élèves blancs hurlent, dont Hazel Bryan, visage déformé par la haine. La photo fait le tour du monde.",
+    themes: ["Droits civiques", "Ségrégation", "Courage", "USA années 1950", "Photographie d'histoire"],
+    pistes: [
+      "Le contexte de la déségrégation scolaire (arrêt Brown 1954)",
+      "Le courage individuel face à la haine collective",
+      "L'impact des images dans le mouvement des droits civiques",
+      "L'histoire ultérieure : la réconciliation entre Elizabeth et Hazel"
+    ],
+    questions_specifiques: [
+      "Que sais-tu de la ségrégation aux États-Unis dans les années 1950 ?",
+      "Quels détails de la photo rendent cette scène si forte ?",
+      "Qui sont les 'Little Rock Nine' et que symbolisent-ils ?",
+      "Sais-tu ce qu'il est arrivé à Elizabeth Eckford et Hazel Bryan plus tard ?"
+    ]
+  },
+  {
+    id: "ventennio_fascista",
+    titre: "Il Ventennio Fascista (Les vingt années fascistes)",
+    artiste: "Propagande du régime de Mussolini",
+    date: "1922-1943",
+    type: "Documents de propagande variés (affiches, films, architecture)",
+    discipline: "Italien (section euro)",
+    classes: ["3e2","3e3"],
+    contexte: "'Il Ventennio' (les 20 années) désigne la période du régime fasciste de Benito Mussolini en Italie, du 28 octobre 1922 (Marche sur Rome) à 1943. C'est le premier régime fasciste d'Europe, modèle ensuite suivi par Hitler.",
+    description: "Ensemble de productions propagandistes : affiches glorifiant Mussolini ('Il Duce'), architecture monumentale (EUR à Rome), films de l'Istituto Luce, slogans (\"Credere, obbedire, combattere\"), embrigadement de la jeunesse (Balilla).",
+    themes: ["Fascisme", "Totalitarisme", "Propagande", "Italie", "Entre-deux-guerres"],
+    pistes: [
+      "Les caractéristiques d'un régime totalitaire (selon Hannah Arendt)",
+      "Le culte de la personnalité autour de Mussolini",
+      "L'embrigadement de la jeunesse",
+      "Comparaison avec le nazisme et le stalinisme"
+    ],
+    questions_specifiques: [
+      "Qu'est-ce que le fascisme ? Qui est Benito Mussolini ?",
+      "Quels procédés de propagande utilise le régime fasciste ?",
+      "Pourquoi peut-on parler de régime totalitaire ?",
+      "Quelles ressemblances et différences avec le nazisme allemand ?"
+    ]
+  },
+  {
+    id: "ara_pacis",
+    titre: "Ara Pacis Augustae (Autel de la Paix d'Auguste)",
+    artiste: "Sculpteurs romains (commande impériale)",
+    date: "Inauguré le 30 janvier -9 av. J.-C.",
+    type: "Autel sculpté (architecture et bas-reliefs)",
+    discipline: "Latin",
+    classes: ["3e2","3e3","3e4","3e5","3e6","3e7"],
+    contexte: "Autel commandé par le Sénat romain pour célébrer le retour victorieux de l'empereur Auguste après ses campagnes en Hispanie et en Gaule (13 av. J.-C.). Symbole de la 'Pax Romana' (paix romaine) instaurée par Auguste.",
+    description: "Autel rectangulaire entouré de murs sculptés. Sur les longs côtés : procession solennelle de la famille impériale et des prêtres (Augustus, Livia, Agrippa, etc.). Sur les petits côtés : scènes mythologiques (Énée, Lupercal de Romulus et Remus, Tellus déesse de la Terre, Roma).",
+    themes: ["Rome antique", "Auguste", "Propagande impériale", "Pax Romana", "Mythologie romaine"],
+    pistes: [
+      "La propagande d'Auguste : se montrer en homme de paix après les guerres civiles",
+      "Le mélange entre histoire (procession) et mythologie (Énée, Romulus)",
+      "L'idéalisation de la famille impériale",
+      "Une œuvre redécouverte au XXe siècle (musée à Rome)"
+    ],
+    questions_specifiques: [
+      "Qui était Auguste et pourquoi voulait-il être célébré comme 'l'homme de la paix' ?",
+      "Que représentent les scènes mythologiques sur les petits côtés ?",
+      "En quoi cet autel est-il un outil de propagande ?",
+      "Comment savait-on à quoi ressemblait l'Ara Pacis ? Comment a-t-il été reconstitué ?"
+    ]
+  },
+  {
+    id: "domus_aurea",
+    titre: "Une folie de Néron : la Domus Aurea",
+    artiste: "Architectes de Néron (Severus et Celer)",
+    date: "64-68 ap. J.-C.",
+    type: "Palais antique (architecture et fresques)",
+    discipline: "Latin",
+    classes: ["3e2","3e3","3e4","3e5","3e6","3e7"],
+    contexte: "Après le grand incendie de Rome (64 ap. J.-C.), l'empereur Néron fait construire un palais immense (environ 80 hectares en plein cœur de Rome). Surnommé 'Domus Aurea' (Maison d'Or) à cause de ses décors dorés. Symbole de la démesure néronienne.",
+    description: "Palais avec lac artificiel, vignes, forêts, statue colossale de Néron (Colosse), salles octogonales, fresques d'inspiration mythologique. Après la mort de Néron (68), le palais sera enseveli et le Colisée bâti par-dessus.",
+    themes: ["Rome antique", "Néron", "Démesure impériale", "Architecture romaine", "Postérité"],
+    pistes: [
+      "L'image de Néron dans l'histoire (vraiment fou ?)",
+      "Le rôle de l'architecture comme outil politique",
+      "La 'damnatio memoriae' : effacer le souvenir d'un empereur",
+      "Redécouverte à la Renaissance et influence (Raphaël, grotesques)"
+    ],
+    questions_specifiques: [
+      "Qui était Néron et pourquoi a-t-il fait construire ce palais immense ?",
+      "Que s'est-il passé après la mort de Néron concernant la Domus Aurea ?",
+      "Comment la Domus Aurea a-t-elle été redécouverte ? Quelle influence a-t-elle eue ?",
+      "Peut-on faire confiance aux historiens antiques pour juger Néron ? Pourquoi ?"
+    ]
+  }
+];
+
+// ════════════════════════════════════════════════════════════
+// BANQUE DE QUESTIONS — Fallback sans IA
+// ════════════════════════════════════════════════════════════
+const QUESTIONS_BANK = {
+  // Questions UNIVERSELLES (toujours posées, peu importe le sujet)
+  universal_gentil: [
+    "Bonjour ! Avant de commencer, peux-tu te présenter en quelques mots ?",
+    "Peux-tu nous dire pourquoi tu as choisi ce sujet en particulier ?",
+    "Qu'est-ce qui t'a le plus marqué·e dans ton travail ?",
+    "Comment t'es-tu organisé·e pour préparer cet oral ?",
+    "Y a-t-il un moment dont tu es particulièrement fier·e ?",
+    "Si tu devais résumer ce que ton sujet t'a apporté en un mot, lequel choisirais-tu ?",
+    "Est-ce qu'un membre de ta famille ou un·e ami·e t'a aidé·e dans cette préparation ?",
+    "Comment as-tu vécu la préparation de cet oral ? Stressant·e ? Plutôt à l'aise ?",
+    "Quel conseil donnerais-tu à un·e élève de 4e qui devra passer cet oral l'an prochain ?",
+    "Y a-t-il un aspect de ton sujet que tu n'as pas eu le temps d'aborder dans ton exposé ?"
+  ],
+  universal_exigeant: [
+    "Quelle est la problématique précise de ton oral ?",
+    "Peux-tu nous rappeler le plan que tu as suivi ?",
+    "Quelles ont été tes principales sources d'information ?",
+    "Quelles difficultés concrètes as-tu rencontrées et comment les as-tu surmontées ?",
+    "Si tu devais recommencer, que ferais-tu différemment ?",
+    "En quoi ton sujet s'inscrit-il dans un contexte plus large que ton expérience personnelle ?",
+    "Tu as cité plusieurs informations : comment as-tu vérifié leur fiabilité ?",
+    "Quelle est la limite principale de ton travail ?",
+    "Tu as fait des choix dans ce que tu présentes : peux-tu en justifier un précisément ?",
+    "Comment ton sujet se relie-t-il à ce que tu as appris dans d'autres matières au collège ?"
+  ],
+  avenir: {
+    gentil: [
+      "Quel métier ou domaine professionnel t'attire le plus aujourd'hui ?",
+      "Qu'est-ce que ton stage en entreprise t'a appris sur le monde du travail ?",
+      "As-tu rencontré une personne qui t'a particulièrement inspiré·e dans ton parcours ?",
+      "Comment imagines-tu ton orientation après la 3e ?",
+      "Qu'as-tu trouvé de plus intéressant sur Onisep ?",
+      "Avais-tu des appréhensions avant ton stage ? Comment ça s'est passé en réalité ?",
+      "Quelle est la journée-type de la personne que tu as observée pendant ton stage ?",
+      "As-tu eu l'occasion de discuter avec des élèves de lycée pour préparer ton orientation ?",
+      "Quelles sont les qualités humaines qui te semblent importantes pour le métier que tu envisages ?"
+    ],
+    exigeant: [
+      "Tu as parlé de ton stage, mais quelles compétences précises y as-tu développées ?",
+      "Quelles sont les contraintes ou les côtés moins agréables du métier que tu envisages ?",
+      "Connais-tu plusieurs voies pour accéder à ce métier ? Peux-tu les comparer ?",
+      "Si tu n'as pas la moyenne pour aller dans la voie que tu vises, quel est ton plan B ?",
+      "En quoi les disciplines du collège (maths, français, technologie...) peuvent-elles t'aider dans ton projet ?",
+      "Es-tu sûr·e de ton projet, ou est-ce une piste parmi d'autres ?",
+      "Quelle est la différence entre une voie générale, technologique et professionnelle après la 3e ?",
+      "Quel est le salaire moyen dans le métier que tu envisages ? Comment as-tu trouvé cette information ?",
+      "Le métier que tu vises existait-il il y a 30 ans ? Comment a-t-il évolué ?",
+      "Quels sont les enjeux actuels (numérique, écologie...) qui transforment ce métier ?"
+    ]
+  },
+  sante: {
+    gentil: [
+      "Qu'est-ce qui t'a donné envie de travailler sur ce thème de santé ?",
+      "Que retiens-tu personnellement de ton parcours en santé au collège ?",
+      "Penses-tu être attentif·ve à ta propre santé dans la vie de tous les jours ?",
+      "As-tu déjà eu l'occasion d'appliquer ce que tu as appris (en PSC1 par exemple) ?",
+      "Quelle est l'action de prévention qui t'a paru la plus utile ?",
+      "Est-ce que ton entourage est sensible aux questions de santé que tu abordes ?",
+      "As-tu changé une habitude personnelle grâce à ce travail ?",
+      "Quel intervenant·e extérieur·e t'a le plus marqué·e ? Pourquoi ?"
+    ],
+    exigeant: [
+      "Donne-moi des chiffres précis sur le sujet de santé dont tu parles.",
+      "Quelles sont les responsabilités collectives (État, école...) face à ce problème de santé ?",
+      "Peux-tu citer un autre enjeu de santé publique qui touche les adolescents ?",
+      "Quelle est la différence entre prévention et soin ?",
+      "Quel est le rôle des écrans / réseaux sociaux dans ce problème ?",
+      "En quoi ton attitude personnelle peut-elle influencer ton entourage ?",
+      "Qui finance la prévention en France ? Connais-tu le rôle de la Sécurité sociale ?",
+      "Quelle est la différence entre la santé physique et la santé mentale ?",
+      "Comment l'école peut-elle agir concrètement sur ce problème ?",
+      "Y a-t-il des inégalités face à la santé en France ? Lesquelles ?"
+    ]
+  },
+  citoyen: {
+    gentil: [
+      "Qu'est-ce qui t'a poussé·e à t'engager dans cette action ?",
+      "Quel est le souvenir le plus fort de ton engagement ?",
+      "Quelles compétences as-tu développées grâce à cet engagement ?",
+      "Penses-tu continuer cet engagement après la 3e ?",
+      "As-tu envie de t'engager dans d'autres causes plus tard ?",
+      "As-tu rencontré des difficultés avec d'autres élèves dans ton engagement ?",
+      "Est-ce que cet engagement a changé ta façon de voir le collège ?",
+      "Quel rôle jouent les adultes (profs, CPE...) dans ton engagement ?"
+    ],
+    exigeant: [
+      "À quelle valeur de la République ton engagement se rattache-t-il ? Peux-tu la définir ?",
+      "Quelle est la différence entre la démocratie représentative et la démocratie participative ?",
+      "Connais-tu d'autres formes d'engagement citoyen, en dehors du collège ?",
+      "Quels sont les droits et devoirs d'un citoyen français ?",
+      "À quel âge peut-on voter en France ? Connais-tu les conditions ?",
+      "Quel impact concret ton engagement a-t-il eu sur ton entourage ?",
+      "Connais-tu la différence entre la laïcité française et la simple tolérance religieuse ?",
+      "Que signifie pour toi être citoyen·ne européen·ne ? Quels droits cela donne-t-il ?",
+      "Comment lutter contre les discriminations à l'école selon toi ?",
+      "Connais-tu une loi importante votée récemment qui concerne ton sujet ?"
+    ]
+  },
+  artistique: {
+    gentil: [
+      "Pourquoi as-tu choisi cette œuvre / cet artiste en particulier ?",
+      "As-tu une pratique artistique personnelle ? Laquelle ?",
+      "Quelle émotion ressens-tu face à cette œuvre ?",
+      "As-tu déjà visité un musée ou assisté à un concert qui t'a marqué·e ?",
+      "Recommanderais-tu cette œuvre à un·e ami·e ? Pourquoi ?",
+      "Comment ton goût artistique a-t-il évolué depuis la 6e ?",
+      "Est-ce qu'un·e enseignant·e t'a fait découvrir un domaine artistique que tu ne connaissais pas ?",
+      "Si tu pouvais rencontrer un·e artiste, lequel ou laquelle choisirais-tu ?"
+    ],
+    exigeant: [
+      "Peux-tu replacer cette œuvre dans son contexte historique et artistique précis ?",
+      "Quels procédés techniques l'artiste a-t-il utilisés ?",
+      "Connais-tu un autre artiste ou une autre œuvre du même mouvement ?",
+      "Comment cette œuvre a-t-elle été reçue à son époque ?",
+      "En quoi cette œuvre dialogue-t-elle avec des œuvres plus récentes ?",
+      "Quel message l'artiste a-t-il voulu faire passer ?",
+      "Comment distingues-tu l'art du divertissement ?",
+      "Quelle est la différence entre l'art classique et l'art contemporain ?",
+      "Les œuvres numériques (musique générée, IA) sont-elles encore de l'art selon toi ?",
+      "Comment la culture est-elle financée et diffusée en France aujourd'hui ?"
+    ]
+  },
+  epi_memoires: {
+    gentil: [
+      "Pourquoi cet EPI t'a-t-il intéressé·e ?",
+      "Quelle production finale avez-vous réalisée ? Décris-la.",
+      "Comment vous êtes-vous réparti le travail dans ton groupe ?",
+      "Qu'as-tu préféré dans ce projet ?",
+      "Est-ce que ce travail t'a donné envie d'en savoir plus sur la guerre ?",
+      "Y a-t-il un témoignage qui t'a particulièrement bouleversé·e ?",
+      "Tes grands-parents ou arrière-grands-parents ont-ils des liens avec ces périodes de guerre ?",
+      "As-tu visité un lieu de mémoire (musée, cimetière, mémorial) ? Quel souvenir t'en restes-tu ?"
+    ],
+    exigeant: [
+      "Peux-tu situer précisément les événements dont tu parles (dates, lieux, acteurs) ?",
+      "Quelle est la différence entre 'mémoire' et 'histoire' ?",
+      "Connais-tu d'autres conflits qui posent la question de la mémoire ?",
+      "Comment les sources littéraires complètent-elles les sources historiques ?",
+      "Pourquoi y a-t-il des conflits de mémoire (entre pays, entre générations) ?",
+      "Quelles sont les institutions chargées de conserver la mémoire des guerres en France ?",
+      "Pourquoi dit-on que la guerre de 14-18 est une 'guerre totale' ?",
+      "Quelle est la différence entre génocide et crime de guerre ?",
+      "Comment l'Allemagne s'est-elle confrontée à son passé après 1945 ?",
+      "Pourquoi parle-t-on encore aujourd'hui des deux guerres mondiales dans les programmes scolaires ?"
+    ]
+  },
+  epi_citoyen: {
+    gentil: [
+      "Qu'est-ce qui t'a motivé·e à choisir ce thème pour ton EPI ?",
+      "Quelle production finale avez-vous réalisée ? Décris-la concrètement.",
+      "Comment vous êtes-vous réparti le travail dans le groupe ?",
+      "Y a-t-il une expérience scientifique qui t'a particulièrement marqué·e ?",
+      "Penses-tu avoir changé une habitude personnelle grâce à cet EPI ?",
+      "Est-ce que tu en as parlé à tes parents ou à tes amis ?",
+      "Quelle sortie ou intervention t'a le plus appris ?",
+      "Penses-tu continuer à t'engager sur ces questions au lycée ?"
+    ],
+    exigeant: [
+      "Donne-moi des chiffres précis sur l'enjeu scientifique que tu as étudié.",
+      "Quel principe scientifique précis (vu en SVT, SPC ou techno) est au cœur de ton sujet ?",
+      "Quelle est la différence entre une énergie renouvelable et une énergie fossile ?",
+      "Quel est l'impact environnemental d'un smartphone, de sa fabrication à son recyclage ?",
+      "Comment fonctionne le tri / le compostage / la station d'épuration (selon ton sujet) ?",
+      "Quelles sont les limites des solutions techniques que tu présentes ?",
+      "Quel rôle jouent les États et les entreprises face à ce problème ?",
+      "Que veut dire 'développement durable' ? Connais-tu ses trois piliers ?",
+      "Tu parles d'écogestes : peux-tu en hiérarchiser plusieurs selon leur impact réel ?",
+      "En quoi cet EPI relie-t-il vraiment SVT, Physique-Chimie et Technologie ? Donne un exemple précis.",
+      "Quel est le rôle des ODD (Objectifs de Développement Durable) de l'ONU sur ce sujet ?",
+      "Es-tu certain·e que la solution que tu proposes est la meilleure ? Pourrait-elle avoir des effets négatifs ?"
+    ]
+  },
+  hda: {
+    gentil: [
+      "Qu'est-ce qui t'a touché·e en premier dans cette œuvre ?",
+      "As-tu eu la chance de voir cette œuvre en vrai ?",
+      "Que connais-tu d'autres œuvres de cet artiste ?",
+      "Si tu pouvais poser une question à l'artiste, laquelle ce serait ?",
+      "Est-ce que cette œuvre t'a donné envie de découvrir d'autres choses dans le même domaine ?",
+      "Y a-t-il un détail de l'œuvre que tu n'as remarqué qu'après plusieurs observations ?",
+      "Si tu devais montrer cette œuvre à un·e ami·e, que lui dirais-tu en premier ?",
+      "Cette œuvre te rappelle-t-elle quelque chose dans ta propre vie ?"
+    ],
+    exigeant: [
+      "Décris-moi précisément la composition de l'œuvre.",
+      "Dans quel mouvement artistique cette œuvre s'inscrit-elle ? Quelles en sont les caractéristiques ?",
+      "Quel est le contexte historique précis dans lequel cette œuvre a été créée ?",
+      "Quelle est l'intention de l'artiste ? Sur quoi t'appuies-tu pour le dire ?",
+      "Cette œuvre a-t-elle provoqué une polémique à son époque ?",
+      "Comment cette œuvre est-elle encore d'actualité aujourd'hui ?",
+      "Peux-tu comparer cette œuvre avec une autre œuvre traitant du même thème ?",
+      "Quels sont les codes (symboles, couleurs, formes) que l'artiste a utilisés ?",
+      "À qui s'adressait cette œuvre à l'origine ? Le public a-t-il changé depuis ?",
+      "Si cette œuvre était créée aujourd'hui avec des outils numériques, que changerait-il ?"
+    ]
+  }
+};
+
+// ════════════════════════════════════════════════════════════
+// COUNTDOWN
+// ════════════════════════════════════════════════════════════
+function updateCountdown() {
+  const now = new Date();
+  const target = new Date('2026-06-10T08:00:00');
+  const diff = target - now;
+  const days = Math.max(0, Math.ceil(diff / (1000*60*60*24)));
+  const el = document.getElementById('cnt-oral');
+  if (el) el.textContent = days;
+}
+updateCountdown();
+setInterval(updateCountdown, 60*1000);
+
+// ════════════════════════════════════════════════════════════
+// NAV TABS
+// ════════════════════════════════════════════════════════════
+function showTab(tabId, btn) {
+  document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.bnav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tabId).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ════════════════════════════════════════════════════════════
+// SAVE / LOAD STATE
+// ════════════════════════════════════════════════════════════
+const STORAGE_KEY = 'oral_dnb_2026_state';
+let appState = {
+  tasks: {},        // {weekId-taskId: bool}
+  selectedSujet: null,
+  evalChecks: {},   // {evalId: bool}
+  jourjChecks: {}   // {jourjId: bool} — cases à cocher de l'onglet Jour J
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      appState = { ...appState, ...parsed };
+    }
+  } catch (e) { console.warn('Erreur load state', e); }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+    showToast();
+  } catch (e) { console.warn('Erreur save state', e); }
+}
+
+function showToast() {
+  const t = document.getElementById('save-toast');
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove('show'), 1400);
+}
+
+loadState();
+
+// ════════════════════════════════════════════════════════════
+// PLANNING — Construction des semaines (de mai à 10 juin 2026)
+// ════════════════════════════════════════════════════════════
+const PLANNING = [
+  {
+    id: 'semA', label: 'Étape 1 · Maintenant → mi-mai',
+    title: 'Choisir et faire valider mon sujet',
+    color: 'planning',
+    tasks: [
+      { id: 't1', tag: 'prep', text: "Lire la liste des parcours / EPI / HDA proposés (onglet \"Diaporama\")" },
+      { id: 't2', tag: 'prep', text: "Choisir un sujet" },
+      { id: 't3', tag: 'prep', text: "Faire valider mon sujet par mon professeur principal" },
+      { id: 't4', tag: 'prep', text: "Lister les expériences / documents / cours sur lesquels m'appuyer" },
+      { id: 't5', tag: 'prep', text: "Rédiger ma problématique (= la question à laquelle mon oral répond)" }
+    ]
+  },
+  {
+    id: 'semB', label: 'Étape 2 · 18 – 24 mai',
+    title: 'Construire mon plan et mon diaporama',
+    color: 'diapo',
+    tasks: [
+      { id: 't1', tag: 'diapo', text: "Écrire un plan détaillé en 3 parties (intro - parties - conclusion)" },
+      { id: 't2', tag: 'diapo', text: "Rédiger ma trame d'oral (sans tout rédiger : juste les idées clés)" },
+      { id: 't3', tag: 'diapo', text: "Créer mon diaporama (6 à 10 diapos pour 5 min)" },
+      { id: 't4', tag: 'diapo', text: "Choisir mes images / photos / schémas (avec sources)" },
+      { id: 't5', tag: 'diapo', text: "Relire ortho/grammaire du diaporama" },
+      { id: 't6', tag: 'diapo', text: "Faire relire mon diaporama par un adulte" }
+    ]
+  },
+  {
+    id: 'semC', label: 'Étape 3 · 25 – 31 mai',
+    title: 'M\'entraîner à parler à l\'oral',
+    color: 'exo',
+    tasks: [
+      { id: 't1', tag: 'oral', text: "Lire ma trame à voix haute, plusieurs fois (s'approprier les mots)" },
+      { id: 't2', tag: 'oral', text: "M'enregistrer avec mon téléphone ou ma tablette et m'écouter (débit, articulation)" },
+      { id: 't3', tag: 'oral', text: "Présenter devant un miroir (regard, posture, gestes)" },
+      { id: 't4', tag: 'oral', text: "Chronométrer mon exposé : viser 5 min ± 30 s" },
+      { id: 't5', tag: 'oral', text: "Présenter à un·e proche (parent, frère/sœur, ami·e) pour leurs questions" },
+      { id: 't6', tag: 'exo', text: "Faire au moins 2 simulations dans l'onglet \"Exercices\"" }
+    ]
+  },
+  {
+    id: 'semD', label: 'Étape 4 · 1 – 7 juin',
+    title: 'Anticiper les questions du jury',
+    color: 'exo',
+    tasks: [
+      { id: 't1', tag: 'exo', text: "Lister les 10 questions les plus probables sur mon sujet" },
+      { id: 't2', tag: 'exo', text: "Préparer une réponse pour chacune (à l'oral, pas par écrit)" },
+      { id: 't3', tag: 'exo', text: "Anticiper LA question piège : \"Pourquoi as-tu choisi ce sujet ?\"" },
+      { id: 't4', tag: 'exo', text: "Préparer mon avis personnel sur le sujet" },
+      { id: 't5', tag: 'exo', text: "Faire 2-3 simulations complètes avec questions (onglet \"Exercices\")" },
+      { id: 't6', tag: 'exo', text: "Travailler ma posture : ne pas mettre les mains dans les poches, ne pas se balancer" }
+    ]
+  },
+  {
+    id: 'semE', label: 'Dernière ligne droite · 8 – 9 juin',
+    title: 'Préparer matériellement le jour J',
+    color: 'jourj',
+    tasks: [
+      { id: 't1', tag: 'prep', text: "Exporter mon diaporama en PDF (format final)" },
+      { id: 't2', tag: 'prep', text: "Mettre le PDF sur une clé USB" },
+      { id: 't3', tag: 'prep', text: "M'envoyer le PDF par mail" },
+      { id: 't4', tag: 'exo', text: "Faire UNE dernière répétition complète" },
+    ]
+  }
+];
+
+function buildPlanning() {
+  const container = document.getElementById('planning-weeks');
+  if (!container) return;
+  PLANNING.forEach(sem => {
+    const tasks = sem.tasks;
+    const totalCount = tasks.length;
+    const doneCount = tasks.filter(t => appState.tasks[`${sem.id}-${t.id}`]).length;
+    const pct = Math.round((doneCount / totalCount) * 100);
+
+    const colorVar = {
+      planning: 'var(--planning)',
+      diapo: 'var(--diapo)',
+      exo: 'var(--exo)',
+      jourj: 'var(--jourj)'
+    }[sem.color];
+
+    const tasksHtml = tasks.map(t => {
+      const key = `${sem.id}-${t.id}`;
+      const checked = appState.tasks[key] ? 'checked' : '';
+      const doneClass = appState.tasks[key] ? 'done' : '';
+      return `
+        <label class="task-row ${doneClass}" id="task-${key}">
+          <input type="checkbox" ${checked} onchange="toggleTask('${sem.id}','${t.id}', this)">
+          <span class="task-tag ${t.tag}">${t.tag}</span>
+          <span class="task-text">${t.text}</span>
+        </label>`;
+    }).join('');
+
+    container.innerHTML += `
+      <div class="week-block" id="${sem.id}">
+        <div class="week-header" onclick="toggleWeek('${sem.id}')">
+          <div>
+            <div class="week-label" style="color:${colorVar};">${sem.label}</div>
+            <div class="week-title">${sem.title}</div>
+          </div>
+          <div class="week-toggle">▾</div>
+        </div>
+        <div class="week-body">
+          <div class="progress-wrap">
+            <div class="progress-label">
+              <span>Progression</span>
+              <span class="week-progress-text">${doneCount} / ${totalCount}</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width:${pct}%;background:${colorVar};"></div>
+            </div>
+          </div>
+          ${tasksHtml}
+        </div>
+      </div>`;
+  });
+}
+
+function toggleWeek(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.toggle('open');
+}
+
+function toggleTask(semId, taskId, cb) {
+  const key = `${semId}-${taskId}`;
+  appState.tasks[key] = cb.checked;
+  const row = document.getElementById(`task-${key}`);
+  if (cb.checked) row.classList.add('done'); else row.classList.remove('done');
+  // Update progress bar
+  const sem = PLANNING.find(s => s.id === semId);
+  if (sem) {
+    const doneCount = sem.tasks.filter(t => appState.tasks[`${semId}-${t.id}`]).length;
+    const totalCount = sem.tasks.length;
+    const pct = Math.round((doneCount / totalCount) * 100);
+    const block = document.getElementById(semId);
+    if (block) {
+      block.querySelector('.week-progress-text').textContent = `${doneCount} / ${totalCount}`;
+      block.querySelector('.progress-fill').style.width = pct + '%';
+    }
+  }
+  saveState();
+}
+
+buildPlanning();
+// Ouvrir la première semaine par défaut
+
+
+// ════════════════════════════════════════════════════════════
+// JOUR-J — Cases à cocher avec sauvegarde locale
+// ════════════════════════════════════════════════════════════
+function initJourjChecks() {
+  document.querySelectorAll('.jourj-check').forEach(label => {
+    const id = label.dataset.jourj;
+    const cb = label.querySelector('input[type="checkbox"]');
+    if (!cb) return;
+    // Restaurer l'état
+    if (appState.jourjChecks && appState.jourjChecks[id]) {
+      cb.checked = true;
+      label.classList.add('done');
+    }
+    // Écouter les changements
+    cb.addEventListener('change', () => {
+      if (!appState.jourjChecks) appState.jourjChecks = {};
+      appState.jourjChecks[id] = cb.checked;
+      if (cb.checked) label.classList.add('done');
+      else label.classList.remove('done');
+      saveState();
+    });
+  });
+}
+initJourjChecks();
+
+
+// ════════════════════════════════════════════════════════════
+// DIAPO — Sélection de sujet et affichage des conseils
+// ════════════════════════════════════════════════════════════
+function selectSujet(sujetKey) {
+  appState.selectedSujet = sujetKey;
+  // Mettre à jour visuel
+  document.querySelectorAll('.sujet-chip').forEach(c => c.classList.remove('selected'));
+  const chip = document.querySelector(`.sujet-chip[data-sujet="${sujetKey}"]`);
+  if (chip) chip.classList.add('selected');
+  renderDiapoConseils(sujetKey);
+  saveState();
+}
+
+function renderDiapoConseils(sujetKey) {
+  const data = SUJET_DATA[sujetKey];
+  const target = document.getElementById('diapo-conseils');
+  if (!data) { target.innerHTML = ''; return; }
+
+  const appuiHtml = data.appui.map(a => `<span style="display:inline-block;background:var(--surface);border:1.5px solid var(--border);border-radius:6px;padding:0.25rem 0.6rem;font-size:0.78rem;font-weight:700;color:${data.color};margin:0.15rem;">${a}</span>`).join('');
+
+  const planHtml = data.plan.map((step, i) => `
+    <div style="display:flex;gap:0.6rem;margin-bottom:0.6rem;align-items:flex-start;">
+      <div style="background:${data.color};color:white;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-family:'Nunito',sans-serif;font-weight:900;font-size:0.78rem;flex-shrink:0;margin-top:1px;">${i+1}</div>
+      <div style="font-size:0.86rem;line-height:1.55;">${step}</div>
+    </div>`).join('');
+
+  // Sélection aléatoire de 3 problématiques (ou toutes si <= 3)
+  const probShuffled = [...data.problematiques].sort(() => Math.random() - 0.5).slice(0, 3);
+  const probHtml = probShuffled.map(p => `<li style="padding:0.35rem 0;border-bottom:1px solid var(--border);font-size:0.85rem;line-height:1.5;">💭 « ${p} »</li>`).join('');
+
+  const evitHtml = data.a_eviter.map(e => `<li style="padding:0.35rem 0;border-bottom:1px solid var(--border);font-size:0.85rem;line-height:1.5;">❌ ${e}</li>`).join('');
+
+  // ▼▼▼ Section spéciale HDA : œuvres au programme du Collège Plan Menu ▼▼▼
+  let hdaOeuvresHtml = '';
+  if (sujetKey === 'hda') {
+    const classeOptions = ['3e1','3e2','3e3','3e4','3e5','3e6','3e7']
+      .map(c => `<option value="${c}">${c}</option>`).join('');
+    hdaOeuvresHtml = `
+    <div class="diapo-section open" id="hda-oeuvres-section">
+      <div class="diapo-section-header" style="background:var(--exo-soft);border-bottom-color:var(--exo);" onclick="toggleDiapoSection(this)">
+        <span class="ds-num" style="background:var(--exo);">🏛</span>
+        <span class="ds-title" style="color:var(--exo);">Les œuvres au programme — Collège Plan Menu 2026</span>
+        <span class="ds-toggle" style="color:var(--exo);">▾</span>
+      </div>
+      <div class="diapo-section-body">
+        <p style="font-size:0.85rem;color:var(--muted);margin-bottom:0.7rem;">Voici les œuvres officiellement étudiées en classe pour la session 2026.</p>
+        <div id="hda-oeuvres-list"></div>
+      </div>
+    </div>`;
+  }
+
+  target.innerHTML = `
+    <div class="card" style="border-left:4px solid ${data.color};margin-top:1rem;">
+      <div class="card-title" style="color:${data.color};">${data.emoji} ${data.nom}</div>
+      <p style="font-size:0.88rem;line-height:1.55;color:var(--text);">${data.description}</p>
+    </div>
+
+    ${hdaOeuvresHtml}
+
+    <div class="diapo-section open">
+      <div class="diapo-section-header" style="background:${data.color === 'var(--planning)' ? 'var(--planning-soft)' : data.color === 'var(--warn)' ? 'var(--warn-soft)' : data.color === 'var(--jourj)' ? 'var(--jourj-soft)' : data.color === 'var(--exo)' ? 'var(--exo-soft)' : 'var(--diapo-soft)'};border-bottom-color:${data.color};" onclick="toggleDiapoSection(this)">
+        <span class="ds-num" style="background:${data.color};">📚</span>
+        <span class="ds-title" style="color:${data.color};">Sur quoi t'appuyer ?</span>
+        <span class="ds-toggle" style="color:${data.color};">▾</span>
+      </div>
+      <div class="diapo-section-body">
+        <p style="font-size:0.85rem;color:var(--muted);margin-bottom:0.6rem;">Les expériences, cours et activités à mobiliser pour ce type de sujet :</p>
+        <div style="display:flex;flex-wrap:wrap;">${appuiHtml}</div>
+      </div>
+    </div>
+
+    <div class="diapo-section">
+      <div class="diapo-section-header" style="background:${data.color === 'var(--planning)' ? 'var(--planning-soft)' : data.color === 'var(--warn)' ? 'var(--warn-soft)' : data.color === 'var(--jourj)' ? 'var(--jourj-soft)' : data.color === 'var(--exo)' ? 'var(--exo-soft)' : 'var(--diapo-soft)'};border-bottom-color:${data.color};" onclick="toggleDiapoSection(this)">
+        <span class="ds-num" style="background:${data.color};">📋</span>
+        <span class="ds-title" style="color:${data.color};">Plan recommandé</span>
+        <span class="ds-toggle" style="color:${data.color};">▾</span>
+      </div>
+      <div class="diapo-section-body">${planHtml}</div>
+    </div>
+
+    <div class="diapo-section">
+      <div class="diapo-section-header" style="background:${data.color === 'var(--planning)' ? 'var(--planning-soft)' : data.color === 'var(--warn)' ? 'var(--warn-soft)' : data.color === 'var(--jourj)' ? 'var(--jourj-soft)' : data.color === 'var(--exo)' ? 'var(--exo-soft)' : 'var(--diapo-soft)'};border-bottom-color:${data.color};" onclick="toggleDiapoSection(this)">
+        <span class="ds-num" style="background:${data.color};">💭</span>
+        <span class="ds-title" style="color:${data.color};">Exemples de problématiques</span>
+        <span class="ds-toggle" style="color:${data.color};">▾</span>
+      </div>
+      <div class="diapo-section-body">
+        <p style="font-size:0.85rem;color:var(--muted);margin-bottom:0.5rem;">Inspire-toi (sans copier !) pour formuler la tienne :</p>
+        <ul style="list-style:none;padding:0;margin:0;">${probHtml}</ul>
+      </div>
+    </div>
+
+    <div class="diapo-section">
+      <div class="diapo-section-header" style="background:${data.color === 'var(--planning)' ? 'var(--planning-soft)' : data.color === 'var(--warn)' ? 'var(--warn-soft)' : data.color === 'var(--jourj)' ? 'var(--jourj-soft)' : data.color === 'var(--exo)' ? 'var(--exo-soft)' : 'var(--diapo-soft)'};border-bottom-color:${data.color};" onclick="toggleDiapoSection(this)">
+        <span class="ds-num" style="background:${data.color};">🖼</span>
+        <span class="ds-title" style="color:${data.color};">Exemple d'une diapo réussie</span>
+        <span class="ds-toggle" style="color:${data.color};">▾</span>
+      </div>
+      <div class="diapo-section-body">
+        <div class="slide-example" style="border-color:${data.color};background:${data.color === 'var(--planning)' ? 'var(--planning-soft)' : data.color === 'var(--warn)' ? 'var(--warn-soft)' : data.color === 'var(--jourj)' ? 'var(--jourj-soft)' : data.color === 'var(--exo)' ? 'var(--exo-soft)' : 'var(--diapo-soft)'};">
+          <span class="slide-tag" style="background:${data.color};">Diapo type</span>
+          <h4 style="color:${data.color};">${data.exemple_diapo.titre}</h4>
+          <div style="font-size:0.88rem;line-height:1.6;">${data.exemple_diapo.contenu}</div>
+        </div>
+        <p style="font-size:0.82rem;color:var(--muted);margin-top:0.4rem;font-style:italic;">💡 Note : peu de texte, des mots-clés, une image, des éléments visuels — c'est toi qui parles, pas la diapo.</p>
+      </div>
+    </div>
+
+    <div class="diapo-section">
+      <div class="diapo-section-header" style="background:var(--warn-soft);border-bottom-color:var(--warn);" onclick="toggleDiapoSection(this)">
+        <span class="ds-num" style="background:var(--warn);">⚠</span>
+        <span class="ds-title" style="color:var(--warn);">Ce qu'il faut éviter</span>
+        <span class="ds-toggle" style="color:var(--warn);">▾</span>
+      </div>
+      <div class="diapo-section-body">
+        <ul style="list-style:none;padding:0;margin:0;">${evitHtml}</ul>
+      </div>
+    </div>
+  `;
+
+  // Si HDA : peupler la liste d'œuvres
+  if (sujetKey === 'hda') {
+    filterHdaOeuvres();
+  }
+}
+
+function filterHdaOeuvres() {
+  const listEl = document.getElementById('hda-oeuvres-list');
+  if (!listEl) return;
+  const oeuvres = HDA_OEUVRES;
+
+  if (oeuvres.length === 0) {
+    listEl.innerHTML = `<p style="font-size:0.85rem;color:var(--muted);font-style:italic;">Aucune œuvre trouvée pour cette classe.</p>`;
+    return;
+  }
+
+  // Regrouper par discipline pour plus de clarté
+  const byDiscipline = {};
+  oeuvres.forEach(o => {
+    if (!byDiscipline[o.discipline]) byDiscipline[o.discipline] = [];
+    byDiscipline[o.discipline].push(o);
+  });
+
+  // Couleur par discipline — palette demandée par l'enseignant
+  // Couleurs en dur (RGB) car certaines (rose, orange, jaune) n'existent pas dans le thème
+  const DISC_COLORS = {
+    "Arts Plastiques":              { main: "#c9357d", soft: "rgba(201,53,125,0.10)", border: "rgba(201,53,125,0.30)", emoji: "🎨" },
+    "Histoire-Géographie-EMC":      { main: "#1565a8", soft: "rgba(21,101,168,0.10)", border: "rgba(21,101,168,0.30)", emoji: "📜" },
+    "Histoire-Géographie-EMC + Français": { main: "#1565a8", soft: "rgba(21,101,168,0.10)", border: "rgba(21,101,168,0.30)", emoji: "📜" },
+    "Français":                     { main: "#c0390f", soft: "rgba(192,57,15,0.10)",  border: "rgba(192,57,15,0.30)",  emoji: "📖" },
+    "Anglais":                      { main: "#d96e10", soft: "rgba(217,110,16,0.10)", border: "rgba(217,110,16,0.32)", emoji: "🇬🇧" },
+    "Italien (section euro)":       { main: "#c49b0d", soft: "rgba(196,155,13,0.12)", border: "rgba(196,155,13,0.35)", emoji: "🇮🇹" },
+    "Latin":                        { main: "#1e7c45", soft: "rgba(30,124,69,0.10)",  border: "rgba(30,124,69,0.30)",  emoji: "🏛" }
+  };
+  const DEFAULT_DISC = { main: "var(--exo)", soft: "var(--exo-soft)", border: "var(--exo-border)", emoji: "▸" };
+
+  let html = `<p style="font-size:0.78rem;color:var(--muted);margin-bottom:0.6rem;font-family:'DM Mono',monospace;letter-spacing:0.04em;">📚 ${oeuvres.length} œuvre${oeuvres.length > 1 ? 's' : ''} au programme</p>`;
+
+  for (const [disc, list] of Object.entries(byDiscipline)) {
+    const col = DISC_COLORS[disc] || DEFAULT_DISC;
+    html += `<div style="font-family:'DM Mono',monospace;font-size:0.62rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:${col.main};margin:1rem 0 0.45rem;display:flex;align-items:center;gap:0.4rem;"><span style="font-size:0.85rem;">${col.emoji}</span>${disc}</div>`;
+    list.forEach(o => {
+      const classesTags = o.classes.map(c => `<span style="display:inline-block;background:${col.soft};color:${col.main};font-family:'DM Mono',monospace;font-size:0.55rem;font-weight:700;padding:0.1rem 0.35rem;border-radius:3px;margin-right:0.2rem;">${c}</span>`).join('');
+      html += `
+        <div class="hda-oeuvre" data-oeuvre-id="${o.id}" style="background:var(--surface);border:1.5px solid ${col.border};border-left:4px solid ${col.main};border-radius:8px;margin-bottom:0.5rem;overflow:hidden;box-shadow:0 1px 3px rgba(60,45,20,0.05);">
+          <div onclick="toggleHdaOeuvre('${o.id}')" style="padding:0.75rem 0.9rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:0.5rem;background:${col.soft};-webkit-tap-highlight-color:transparent;">
+            <div style="flex:1;">
+              <div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:0.97rem;color:var(--text);line-height:1.25;">${escapeHtml(o.titre)}</div>
+              <div style="font-size:0.78rem;color:var(--muted);margin-top:0.18rem;">${escapeHtml(o.artiste)} · ${escapeHtml(o.date)}</div>
+            </div>
+            <div class="oeuvre-toggle" style="color:${col.main};font-size:1.05rem;flex-shrink:0;transition:transform 0.25s;font-weight:700;">▾</div>
+          </div>
+          <div class="oeuvre-body" style="display:none;padding:0.9rem;border-top:1.5px solid ${col.border};background:var(--surface);">
+            <div style="font-family:'DM Mono',monospace;font-size:0.6rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:${col.main};margin-bottom:0.3rem;">Thèmes-clés</div>
+            <div style="margin-bottom:0.7rem;">
+              ${o.themes.map(t => `<span style="display:inline-block;background:${col.main};color:white;font-size:0.7rem;font-weight:700;padding:0.15rem 0.5rem;border-radius:10px;margin:0.1rem 0.15rem 0.1rem 0;">${escapeHtml(t)}</span>`).join('')}
+            </div>
+
+            <div style="font-family:'DM Mono',monospace;font-size:0.6rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:${col.main};margin-bottom:0.3rem;">💡 Pistes d'analyse pour ton oral</div>
+            <ul style="list-style:none;padding:0;margin:0;">
+              ${o.pistes.map(p => `<li style="padding:0.25rem 0;font-size:0.84rem;line-height:1.5;">→ ${escapeHtml(p)}</li>`).join('')}
+            </ul>
+          </div>
+        </div>`;
+    });
+  }
+
+  listEl.innerHTML = html;
+}
+
+function toggleHdaOeuvre(id) {
+  const el = document.querySelector(`.hda-oeuvre[data-oeuvre-id="${id}"]`);
+  if (!el) return;
+  const body = el.querySelector('.oeuvre-body');
+  const tog = el.querySelector('.oeuvre-toggle');
+  if (body.style.display === 'none' || !body.style.display) {
+    body.style.display = 'block';
+    tog.style.transform = 'rotate(180deg)';
+  } else {
+    body.style.display = 'none';
+    tog.style.transform = '';
+  }
+}
+
+function toggleDiapoSection(header) {
+  header.parentElement.classList.toggle('open');
+}
+
+// Restaurer la sélection
+if (appState.selectedSujet) {
+  setTimeout(() => selectSujet(appState.selectedSujet), 100);
+}
+
+// ════════════════════════════════════════════════════════════
+// EXERCICES — Timer
+// ════════════════════════════════════════════════════════════
+let timerSeconds = 5 * 60;
+let timerTotal = 5 * 60;
+let timerInterval = null;
+let timerRunning = false;
+
+function setTimerDuration(min) {
+  if (timerRunning) return;
+  timerTotal = min * 60;
+  timerSeconds = min * 60;
+  updateTimerDisplay();
+  document.querySelectorAll('#t-5, #t-10').forEach(b => b.style.outline = '');
+  const btn = document.getElementById('t-' + min);
+  if (btn) btn.style.outline = '2.5px solid var(--exo)';
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(Math.abs(timerSeconds) / 60);
+  const s = Math.abs(timerSeconds) % 60;
+  const display = document.getElementById('timer-display');
+  const sign = timerSeconds < 0 ? '+' : '';
+  display.textContent = `${sign}${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+
+  // Couleur selon zone
+  display.classList.remove('warning', 'danger');
+  if (timerTotal === 5*60) {
+    // 5 min : zone OK = 4:30 à 5:30 (donc -30s à +30s autour du 0)
+    if (timerSeconds <= 30 && timerSeconds >= -30) display.classList.add('warning');
+    if (timerSeconds < -30) display.classList.add('danger');
+  } else if (timerTotal === 10*60) {
+    if (timerSeconds <= 30 && timerSeconds >= -30) display.classList.add('warning');
+    if (timerSeconds < -30) display.classList.add('danger');
+  }
+}
+
+function toggleTimer() {
+  const btn = document.getElementById('timer-go');
+  const status = document.getElementById('timer-status');
+  if (!timerRunning) {
+    timerRunning = true;
+    btn.textContent = '⏸ Pause';
+    btn.classList.add('stop');
+    btn.classList.remove('go');
+    status.textContent = 'En cours...';
+    timerInterval = setInterval(() => {
+      timerSeconds--;
+      updateTimerDisplay();
+      if (timerSeconds === 0) {
+        // alerte sonore légère via vibration si dispo
+        if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+        status.textContent = '⚠ Temps écoulé — tu peux conclure rapidement';
+      }
+    }, 1000);
+  } else {
+    timerRunning = false;
+    btn.textContent = '▶ Reprendre';
+    btn.classList.add('go');
+    btn.classList.remove('stop');
+    status.textContent = 'En pause';
+    clearInterval(timerInterval);
+  }
+}
+
+function resetTimer() {
+  clearInterval(timerInterval);
+  timerRunning = false;
+  timerSeconds = timerTotal;
+  const btn = document.getElementById('timer-go');
+  btn.textContent = '▶ Démarrer';
+  btn.classList.add('go');
+  btn.classList.remove('stop');
+  document.getElementById('timer-status').textContent = 'Prêt·e à démarrer';
+  updateTimerDisplay();
+}
+
+setTimerDuration(5);
+
+// ════════════════════════════════════════════════════════════
+// EXERCICES — Sélection de sujet et œuvre HDA
+// ════════════════════════════════════════════════════════════
+let detectedSujet = null;
+let selectedHdaOeuvre = null;  // {id, titre, artiste, ...} ou null
+
+function onManualSujetChange() {
+  const v = document.getElementById('manual-sujet').value;
+  const picker = document.getElementById('hda-oeuvre-picker');
+  const startBtn = document.getElementById('start-simu-btn');
+
+  if (!v) {
+    picker.style.display = 'none';
+    startBtn.disabled = true;
+    detectedSujet = null;
+    selectedHdaOeuvre = null;
+    return;
+  }
+
+  detectedSujet = v;
+
+  if (v === 'hda') {
+    // Afficher et peupler le sous-sélecteur d'œuvres
+    picker.style.display = 'block';
+    populateHdaOeuvreSelect();
+    // Le bouton n'est activé que quand une œuvre est aussi choisie
+    startBtn.disabled = !selectedHdaOeuvre;
+  } else {
+    picker.style.display = 'none';
+    selectedHdaOeuvre = null;
+    startBtn.disabled = false;
+  }
+}
+
+function populateHdaOeuvreSelect() {
+  const sel = document.getElementById('hda-oeuvre-select');
+  if (!sel) return;
+  // Regrouper par discipline pour la lisibilité
+  const byDiscipline = {};
+  HDA_OEUVRES.forEach(o => {
+    if (!byDiscipline[o.discipline]) byDiscipline[o.discipline] = [];
+    byDiscipline[o.discipline].push(o);
+  });
+  let html = '<option value="">— Choisis ton œuvre —</option>';
+  for (const [disc, list] of Object.entries(byDiscipline)) {
+    html += `<optgroup label="${disc}">`;
+    list.forEach(o => {
+      html += `<option value="${o.id}">${o.titre} — ${o.artiste}</option>`;
+    });
+    html += '</optgroup>';
+  }
+  sel.innerHTML = html;
+}
+
+function onHdaOeuvreChange() {
+  const id = document.getElementById('hda-oeuvre-select').value;
+  const startBtn = document.getElementById('start-simu-btn');
+  if (id) {
+    selectedHdaOeuvre = HDA_OEUVRES.find(o => o.id === id) || null;
+    startBtn.disabled = false;
+  } else {
+    selectedHdaOeuvre = null;
+    startBtn.disabled = true;
+  }
+}
+
+// ════════════════════════════════════════════════════════════
+// SIMULATION ORALE
+// ════════════════════════════════════════════════════════════
+let simuState = {
+  active: false,
+  history: [],          // {role, name, text}
+  chatTimer: null,
+  chatSeconds: 600,
+  questionCount: 0,
+  lastExaminer: null,
+  usedQuestions: new Set()
+};
+
+async function startSimulation() {
+  // Détermine le sujet
+  let sujet = detectedSujet || appState.selectedSujet || document.getElementById('manual-sujet').value;
+  if (!sujet) {
+    alert('Choisis un type de sujet pour démarrer.');
+    return;
+  }
+
+  detectedSujet = sujet;
+  simuState.active = true;
+  simuState.history = [];
+  simuState.questionCount = 0;
+  simuState.lastExaminer = null;
+  simuState.usedQuestions = new Set();
+  simuState.chatSeconds = 600;
+
+  document.getElementById('chat-step').style.display = 'block';
+  document.getElementById('chat-container').innerHTML = '';
+  document.getElementById('bilan-step').style.display = 'none';
+
+  // Démarre le chrono d'entretien (10 min)
+  startChatTimer();
+
+  // Message d'accueil — personnalisé si une œuvre HDA est choisie
+  let welcomeText;
+  if (sujet === 'hda' && selectedHdaOeuvre) {
+    welcomeText = `Bonjour ! Merci pour ta présentation de « ${selectedHdaOeuvre.titre} » de ${selectedHdaOeuvre.artiste}. ` +
+      "Nous allons maintenant te poser quelques questions pendant 10 minutes. " +
+      "Mon collègue M. Lefèvre et moi-même alternerons. Réponds avec calme et prends ton temps. " +
+      "Pour commencer, peux-tu nous dire en une phrase pourquoi tu as choisi cette œuvre ?";
+  } else {
+    welcomeText = "Bonjour ! Merci pour ta présentation. Nous allons maintenant te poser quelques questions pendant 10 minutes. " +
+      "Mon collègue M. Lefèvre et moi-même alternerons. Réponds avec calme et prends ton temps. " +
+      "Pour commencer, peux-tu nous dire en une phrase pourquoi tu as choisi ce sujet ?";
+  }
+  addChatMessage('gentil', 'Mme Renaud', welcomeText);
+
+  // Scroll
+  document.getElementById('chat-step').scrollIntoView({ behavior: 'smooth' });
+  document.getElementById('chat-input').focus();
+}
+
+function startChatTimer() {
+  if (simuState.chatTimer) clearInterval(simuState.chatTimer);
+  updateChatTimer();
+  simuState.chatTimer = setInterval(() => {
+    simuState.chatSeconds--;
+    updateChatTimer();
+    if (simuState.chatSeconds <= 0) {
+      clearInterval(simuState.chatTimer);
+      addChatMessage('exigeant', 'M. Lefèvre',
+        "Les 10 minutes d'entretien sont terminées. Merci pour tes réponses ! Tu peux maintenant cliquer sur \"Terminer la simulation\" pour ton auto-évaluation.");
+    }
+  }, 1000);
+}
+
+function updateChatTimer() {
+  const m = Math.floor(simuState.chatSeconds / 60);
+  const s = simuState.chatSeconds % 60;
+  const el = document.getElementById('chat-timer');
+  if (el) el.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+
+function addChatMessage(role, name, text) {
+  const container = document.getElementById('chat-container');
+  const div = document.createElement('div');
+  div.className = `chat-msg ${role}`;
+
+  const avatarText = {
+    'gentil': '👩‍🏫',
+    'exigeant': '👨‍🏫',
+    'eleve': '🧑‍🎓'
+  }[role];
+
+  div.innerHTML = `
+    <div class="chat-avatar ${role}">${avatarText}</div>
+    <div style="flex:1;${role==='eleve'?'text-align:right;':''}">
+      <div class="chat-name">${name}</div>
+      <div class="chat-bubble">${escapeHtml(text)}</div>
+    </div>
+  `;
+  container.appendChild(div);
+  simuState.history.push({ role, name, text });
+  container.scrollTop = container.scrollHeight;
+  // Faire défiler la vue vers le dernier message
+  setTimeout(() => { div.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 60);
+}
+
+function showTyping(role, name) {
+  const container = document.getElementById('chat-container');
+  const div = document.createElement('div');
+  div.className = `chat-msg ${role}`;
+  div.id = 'typing-indicator';
+  const avatarText = role === 'gentil' ? '👩‍🏫' : '👨‍🏫';
+  div.innerHTML = `
+    <div class="chat-avatar ${role}">${avatarText}</div>
+    <div style="flex:1;">
+      <div class="chat-name">${name}</div>
+      <div class="chat-bubble"><div class="typing-dots"><span></span><span></span><span></span></div></div>
+    </div>`;
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+function removeTyping() {
+  const t = document.getElementById('typing-indicator');
+  if (t) t.remove();
+}
+
+function escapeHtml(t) {
+  const d = document.createElement('div');
+  d.textContent = t;
+  return d.innerHTML.replace(/\n/g, '<br>');
+}
+
+async function sendChatMessage() {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text || !simuState.active) return;
+
+  // Ajouter la réponse de l'élève
+  addChatMessage('eleve', 'Moi', text);
+  input.value = '';
+  input.disabled = true;
+  document.getElementById('chat-send').disabled = true;
+
+  // Choisir le prochain examinateur (alternance)
+  const nextRole = (simuState.lastExaminer === 'gentil') ? 'exigeant' : 'gentil';
+  const nextName = nextRole === 'gentil' ? 'Mme Renaud' : 'M. Lefèvre';
+  simuState.lastExaminer = nextRole;
+  simuState.questionCount++;
+
+  showTyping(nextRole, nextName);
+
+  // Délai variable pour réalisme
+  const delay = 1200 + Math.random() * 1400;
+  await new Promise(r => setTimeout(r, delay));
+
+  removeTyping();
+
+  const question = getQuestionFromBank(nextRole);
+
+  addChatMessage(nextRole, nextName, question);
+
+  input.disabled = false;
+  document.getElementById('chat-send').disabled = false;
+  input.focus();
+}
+
+function getQuestionFromBank(role) {
+  // Détermine le sujet
+  const sujet = detectedSujet || appState.selectedSujet || 'avenir';
+  const bank = QUESTIONS_BANK[sujet];
+  const universal = role === 'gentil' ? QUESTIONS_BANK.universal_gentil : QUESTIONS_BANK.universal_exigeant;
+  let specific = (bank && bank[role]) ? [...bank[role]] : [];
+
+  // Si HDA + œuvre choisie : injecter les questions propres à cette œuvre
+  // (pour les deux examinateurs car les questions de l'œuvre sont d'ordre exigeant)
+  if (sujet === 'hda' && selectedHdaOeuvre && Array.isArray(selectedHdaOeuvre.questions_specifiques)) {
+    // Les questions spécifiques de l'œuvre vont surtout à l'examinateur exigeant
+    // mais le gentil peut aussi en piocher une partie
+    if (role === 'exigeant') {
+      specific = [...selectedHdaOeuvre.questions_specifiques, ...specific];
+    } else {
+      // Le gentil pioche une partie aussi (moitié)
+      const half = selectedHdaOeuvre.questions_specifiques.slice(0, Math.ceil(selectedHdaOeuvre.questions_specifiques.length / 2));
+      specific = [...half, ...specific];
+    }
+  }
+
+  // Pool : 60% questions spécifiques, 40% universelles (au-delà des 2 premières questions)
+  let pool = simuState.questionCount < 3 ? [...universal, ...specific] : [...specific, ...universal];
+  pool = pool.filter(q => !simuState.usedQuestions.has(q));
+
+  if (pool.length === 0) {
+    // Réinit si plus de questions
+    simuState.usedQuestions = new Set();
+    pool = [...universal, ...specific];
+  }
+
+  const q = pool[Math.floor(Math.random() * pool.length)];
+  simuState.usedQuestions.add(q);
+  return q;
+}
+
+function endSimulation() {
+  if (simuState.chatTimer) clearInterval(simuState.chatTimer);
+  simuState.active = false;
+  document.getElementById('chat-step').style.display = 'none';
+  document.getElementById('bilan-step').style.display = 'block';
+  // Restaurer les coches d'éval
+  document.querySelectorAll('[data-eval]').forEach(cb => {
+    const id = cb.dataset.eval;
+    cb.checked = !!appState.evalChecks[id];
+    cb.onchange = () => {
+      appState.evalChecks[id] = cb.checked;
+      updateBilanScore();
+      saveState();
+    };
+  });
+  updateBilanScore();
+  document.getElementById('bilan-step').scrollIntoView({ behavior: 'smooth' });
+}
+
+function updateBilanScore() {
+  const checks = document.querySelectorAll('[data-eval]:checked');
+  document.getElementById('bilan-num').textContent = checks.length;
+}
+
+function resetSimulation() {
+  document.getElementById('bilan-step').style.display = 'none';
+  document.getElementById('chat-step').style.display = 'none';
+  document.getElementById('chat-container').innerHTML = '';
+  simuState = {
+    active: false, history: [], chatTimer: null, chatSeconds: 600,
+    questionCount: 0, lastExaminer: null, usedQuestions: new Set()
+  };
+}
+
+// Envoi par Entrée (Shift+Entrée = nouvelle ligne)
+document.getElementById('chat-input').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendChatMessage();
+  }
+});
+
+</script>
+</body>
+</html>
